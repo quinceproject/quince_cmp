@@ -4,6 +4,17 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.10] - 2026-12-02
+
+### Changed
+
+- **Preferences window**: the cookies of each category show as a table with Name,
+  Provider, Lifetime and Description columns, as in the design. Phones keep the list
+  one under another.
+- **Banner, bar placement**: the bar has the width of the preferences window and sits
+  centred at the bottom of the screen, instead of spanning the whole width. On phones it
+  still fills the width with a 16 px margin.
+
 ## [0.4.9] - 2026-11-27
 
 ### Added

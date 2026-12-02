@@ -111,6 +111,12 @@ final class BannerData
         $out['always'] = self::tlumacz('Always active', $idLang);
         $out['close'] = self::tlumacz('Close', $idLang);
 
+        // Nagłówki kolumn tabeli ciasteczek w oknie preferencji.
+        $out['colName'] = self::tlumacz('Name', $idLang);
+        $out['colProvider'] = self::tlumacz('Provider', $idLang);
+        $out['colLifetime'] = self::tlumacz('Lifetime', $idLang);
+        $out['colDescription'] = self::tlumacz('Description', $idLang);
+
         return $out;
     }
 

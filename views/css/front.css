@@ -105,6 +105,8 @@
     --qcmp-on-accent: #2b1c00;
     --qcmp-surface: #fff;
     --qcmp-text: #1b1d20;
+    /* Wspólna szerokość paska i okna preferencji. */
+    --qcmp-window-width: 620px;
 
     position: fixed;
     inset: 0;
@@ -136,10 +138,16 @@
     gap: 12px;
 }
 
+/* Pasek ma szerokość okna preferencji (`.qcmp-modal`), wyśrodkowany u dołu:
+   obie warstwy wyglądają jak jedno okno w dwóch stanach. Na telefonie
+   `min()` sprowadza go do pełnej szerokości z marginesem 16 px. */
 .qcmp-root[data-placement="bar"] .qcmp-card {
-    left: 16px;
-    right: 16px;
+    left: 50%;
     bottom: 16px;
+    transform: translateX(-50%);
+    /* 100% to szerokość `.qcmp-root` (fixed, inset 0), bez paska przewijania;
+       100vw by go wliczało i przesuwało kartę w prawo. */
+    width: min(var(--qcmp-window-width), calc(100% - 32px));
 }
 
 .qcmp-root[data-placement="modal"] .qcmp-card {
@@ -208,7 +216,7 @@
     background: var(--qcmp-surface);
     border-radius: 10px;
     box-shadow: 0 8px 40px rgba(0, 0, 0, .28);
-    width: min(620px, 100%);
+    width: min(var(--qcmp-window-width), 100%);
     max-height: min(80vh, 720px);
     display: flex;
     flex-direction: column;
@@ -351,33 +359,85 @@
 
 /* --- tabela ciasteczek --- */
 
+/* Wartości z makiety `prototypy/PreferencesWindow.dc.html`: obramowana
+   ramka, szary nagłówek wielkimi literami, wiersze oddzielone linią,
+   kolumny 1fr / 0.8fr / 0.7fr / 1.4fr. */
 .qcmp-cookies {
     display: none;
     margin-top: 10px;
-    padding-left: 2px;
-    flex-direction: column;
-    gap: 8px;
+    border: 1px solid oklch(90% 0.004 90);
+    border-radius: 6px;
+    overflow: hidden;
 }
 
 .qcmp-cookies[data-open="1"] {
-    display: flex;
+    display: block;
 }
 
 .qcmp-cookie {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 12px;
+    display: grid;
+    grid-template-columns: 1fr 0.8fr 0.7fr 1.4fr;
+    gap: 6px;
+    padding: 9px 10px;
+    border-top: 1px solid oklch(90% 0.004 90);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.qcmp-cookie-head {
+    padding: 8px 10px;
+    border-top: 0;
+    background: oklch(97% 0.003 90);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: oklch(45% 0.008 265);
+}
+
+.qcmp-cookie-cell {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .qcmp-cookie-name {
     font-family: ui-monospace, Consolas, monospace;
-    font-weight: 700;
 }
 
 .qcmp-cookie-meta,
 .qcmp-cookie-desc {
-    opacity: .7;
+    color: oklch(45% 0.008 265);
+}
+
+/* Telefon: makieta nie pokazuje tu tabeli, więc zostaje dotychczasowy
+   układ jeden pod drugim, bez nagłówka kolumn. Wariant docelowy czeka
+   na podgląd. */
+@media (max-width: 640px) {
+    .qcmp-cookie {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 0;
+        font-size: 12px;
+    }
+
+    /* Nazwa i opis w osobnych liniach, dostawca i ważność razem:
+       „Google Ads · 90 dni”, tak jak przed tabelą. */
+    .qcmp-cookie-name,
+    .qcmp-cookie-desc {
+        flex-basis: 100%;
+    }
+
+    .qcmp-cookie-meta + .qcmp-cookie-meta:not(:empty)::before {
+        content: " · ";
+        white-space: pre;
+    }
+
+    .qcmp-cookie-head {
+        display: none;
+    }
+
+    .qcmp-cookie:nth-child(2) {
+        border-top: 0;
+    }
 }
 
 /* --- pływający przycisk --- */

@@ -240,18 +240,46 @@
         return etykieta;
     }
 
+    /* Tabela jak w makiecie okna preferencji: nagłówek i cztery kolumny.
+       Komórki to zwykłe bloki w siatce, nie `<table>`: na wąskim ekranie
+       wiersz układa się w pionie bez przebudowy znaczników. Nagłówek
+       chowa się wtedy w CSS, a podpisy kolumn niesie `data-label`. */
     function tabelaCiasteczek(lista) {
         var box = el('div', 'qcmp-cookies');
         box.setAttribute('data-open', '0');
+        box.setAttribute('role', 'table');
+
+        var kolumny = [
+            T.colName || 'Name',
+            T.colProvider || 'Provider',
+            T.colLifetime || 'Lifetime',
+            T.colDescription || 'Description'
+        ];
+
+        var naglowek = el('div', 'qcmp-cookie qcmp-cookie-head');
+        naglowek.setAttribute('role', 'row');
+        kolumny.forEach(function (napis) {
+            var k = el('span', 'qcmp-cookie-cell', napis);
+            k.setAttribute('role', 'columnheader');
+            naglowek.appendChild(k);
+        });
+        box.appendChild(naglowek);
 
         lista.forEach(function (c) {
             var w = el('div', 'qcmp-cookie');
-            w.appendChild(el('code', 'qcmp-cookie-name', c.name));
-            w.appendChild(el('span', 'qcmp-cookie-meta', [c.provider, c.lifetime].filter(Boolean).join(' · ')));
+            w.setAttribute('role', 'row');
 
-            if (c.description) {
-                w.appendChild(el('span', 'qcmp-cookie-desc', c.description));
-            }
+            [
+                ['qcmp-cookie-name', c.name],
+                ['qcmp-cookie-meta', c.provider],
+                ['qcmp-cookie-meta', c.lifetime],
+                ['qcmp-cookie-desc', c.description]
+            ].forEach(function (pole, i) {
+                var k = el('span', 'qcmp-cookie-cell ' + pole[0], pole[1] || '');
+                k.setAttribute('role', 'cell');
+                k.setAttribute('data-label', kolumny[i]);
+                w.appendChild(k);
+            });
 
             box.appendChild(w);
         });
