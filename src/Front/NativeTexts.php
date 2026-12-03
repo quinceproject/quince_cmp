@@ -143,6 +143,18 @@ final class NativeTexts
         return $zrobione;
     }
 
+    /**
+     * Treść obowiązującej wersji jednej zgody jako HTML, z odnośnikiem do jej
+     * strony CMS, w tej samej postaci, w jakiej trafia na pola psgdpr. Pusty
+     * napis, gdy zgoda nie ma obowiązującej wersji.
+     */
+    public function htmlZgody(string $kod, int $idShop, int $idLang): string
+    {
+        $tresci = $this->tresci($kod, $idShop, [$idLang]);
+
+        return $tresci === [] ? '' : (string) ($this->html($tresci, $kod, $idShop)[$idLang] ?? '');
+    }
+
     /** Uzgadnia wszystkie sklepy, np. po aktualizacji modułu. */
     public function syncAll(): void
     {

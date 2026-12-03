@@ -4,6 +4,14 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1] - 2026-12-03
+
+### Added
+
+- **Privacy policy wording with the information clause**: the information clause hook
+  takes `qcmp_privacy` and then puts the privacy policy wording of the version in force
+  above the clause. Checkout uses it for signed-in customers, who get no psgdpr field.
+
 ## [0.5.0] - 2026-12-03
 
 ### Added

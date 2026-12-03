@@ -44,6 +44,7 @@ use Quince\Cmp\Storage\PdfStore;
 use Quince\Cmp\Storage\ConsentVersions;
 use Quince\Cmp\Front\BannerData;
 use Quince\Cmp\Front\ClauseText;
+use Quince\Cmp\Front\NativeTexts;
 use Quince\Cmp\Front\Blocker;
 use Quince\Cmp\Front\CookieList;
 use Quince\Cmp\Front\Signals;
@@ -96,7 +97,7 @@ class Quince_Cmp extends Module
     {
         $this->name = 'quince_cmp';
         $this->tab = 'administration';
-        $this->version = '0.5.0';
+        $this->version = '0.5.1';
         $this->author = 'Quince Project';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.2.0', 'max' => '9.99.99'];
@@ -397,10 +398,29 @@ class Quince_Cmp extends Module
         return $this->klauzulaInformacyjna();
     }
 
-    /** Klauzula informacyjna pod formularzem rejestracji i danych klienta w kasie. */
-    public function hookDisplayCustomerAccountForm(): string
+    /**
+     * Klauzula informacyjna pod formularzem rejestracji i danych klienta w kasie.
+     *
+     * Z `qcmp_privacy` (motyw podaje go w kasie zalogowanemu klientowi,
+     * któremu kasa nie pokazuje pola psgdpr) nad klauzulą staje też treść
+     * zgody na politykę prywatności, ta sama co na polach psgdpr.
+     *
+     * @param array<string,mixed> $params
+     */
+    public function hookDisplayCustomerAccountForm(array $params = []): string
     {
-        return $this->klauzulaInformacyjna();
+        $prywatnosc = '';
+
+        if (!empty($params['qcmp_privacy'])) {
+            $html = (new NativeTexts())->htmlZgody(
+                'privacy_policy',
+                (int) $this->context->shop->id,
+                (int) $this->context->language->id
+            );
+            $prywatnosc = $html !== '' ? '<p class="qcmp-privacy-notice">' . $html . '</p>' : '';
+        }
+
+        return $prywatnosc . $this->klauzulaInformacyjna();
     }
 
     private function klauzulaInformacyjna(): string
