@@ -4,6 +4,24 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-03
+
+### Added
+
+- **Consent wording on the shop's own fields**: the wording of the version in force is
+  written into the fields that PrestaShop and its modules show to customers. Privacy
+  policy goes to the psgdpr fields (registration, customer account, contact form,
+  product reviews, mail alerts), newsletter to the newsletter checkbox and its psgdpr
+  field, terms to the checkout terms checkbox, partner offers to the partner offers
+  checkbox. Publishing a version, switching a consent on or off and saving its card
+  update these fields at once, and so does the update to this version. A consent linked
+  to a CMS page and written without a link gets a link to that page.
+- **Partner offers follow the consent switch**: switching the partner offers consent off
+  also hides the partner offers checkbox in PrestaShop.
+- **Information clause** (Settings): plain text, per language, under the contact,
+  registration, checkout, newsletter, product review and mail alert forms. No checkbox
+  and no version, as it informs rather than asks.
+
 ## [0.4.10] - 2026-12-02
 
 ### Changed

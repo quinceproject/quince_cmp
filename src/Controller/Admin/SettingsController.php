@@ -47,6 +47,8 @@ final class SettingsController extends CmpController
             'revision' => Revision::current($idShop),
             'anonMonths' => Options::int(Options::ANON_MONTHS, 6, $idShop),
             'policyCms' => Options::int(Options::POLICY_CMS, 0, $idShop),
+            'languages' => $this->languages(),
+            'infoNotice' => $this->klauzula($idShop),
             'cmsPages' => $this->stronyCms($idLang),
             'respectGpc' => Options::bool(Options::RESPECT_GPC, true, $idShop),
             'blockingOn' => Options::bool(Options::BLOCKING_ON, true, $idShop),
@@ -82,6 +84,14 @@ final class SettingsController extends CmpController
         Options::save(Options::REASK_ON_CHANGE, (int) $request->request->getBoolean('reask_on_change'), $idShop);
         Options::save(Options::ANON_MONTHS, $this->miesiace($request->request->get('anon_months'), 6, 1, 60), $idShop);
         Options::save(Options::POLICY_CMS, (int) $request->request->get('policy_cms', 0), $idShop);
+
+        $klauzula = [];
+
+        foreach ($this->languages() as $jezyk) {
+            $klauzula[$jezyk['id_lang']] = trim((string) $request->request->get('info_notice_' . $jezyk['id_lang'], ''));
+        }
+
+        Options::saveLang(Options::INFO_NOTICE, $klauzula, $idShop);
         Options::save(Options::RESPECT_GPC, (int) $request->request->getBoolean('respect_gpc'), $idShop);
         Options::save(Options::BLOCKING_ON, (int) $request->request->getBoolean('blocking_on'), $idShop);
         Options::save(Options::TEST_MODE, (int) $request->request->getBoolean('test_mode'), $idShop);
@@ -203,6 +213,22 @@ final class SettingsController extends CmpController
             'active' => $zainstalowany && Module::isEnabled(self::PSGDPR),
             'version' => $modul instanceof Module ? (string) $modul->version : '',
         ];
+    }
+
+    /**
+     * Klauzula informacyjna w każdym języku sklepu.
+     *
+     * @return array<int,string> id_lang => treść
+     */
+    private function klauzula(int $idShop): array
+    {
+        $out = [];
+
+        foreach ($this->languages() as $jezyk) {
+            $out[$jezyk['id_lang']] = Options::lang(Options::INFO_NOTICE, (int) $jezyk['id_lang'], '', $idShop);
+        }
+
+        return $out;
     }
 
     /**

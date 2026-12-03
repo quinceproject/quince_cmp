@@ -40,6 +40,13 @@ final class Options
     /** Strona CMS z polityką prywatności. */
     public const POLICY_CMS = 'QUINCE_CMP_POLICY_CMS';
 
+    /**
+     * Klauzula informacyjna (art. 13 RODO), per język. Zwykły tekst pod
+     * formularzami, bez pola do zaznaczenia: nie jest zgodą, więc nie ma
+     * wersji ani wpisu w dzienniku. Odnośniki w składni `ClauseText`.
+     */
+    public const INFO_NOTICE = 'QUINCE_CMP_INFO_NOTICE';
+
     /** Ile miesięcy trzymamy zdarzenia. */
     public const RETENTION_MONTHS = 'QUINCE_CMP_RETENTION_MONTHS';
 

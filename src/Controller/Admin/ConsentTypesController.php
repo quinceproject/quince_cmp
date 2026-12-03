@@ -18,6 +18,7 @@ if (!defined('_PS_VERSION_')) {
 use PrestaShopBundle\Security\Attribute\AdminSecurity;
 use Quince\Cmp\Front\ClauseText;
 use Quince\Cmp\Front\CoreBridge;
+use Quince\Cmp\Front\NativeTexts;
 use Quince\Cmp\Integration\Engine;
 use Quince\Cmp\Storage\ConsentTypes;
 use Quince\Cmp\Storage\ConsentVersions;
@@ -210,6 +211,11 @@ final class ConsentTypesController extends CmpController
             $poleCore
         );
 
+        // Strona CMS zgody wchodzi w odnośnik przy jej polu.
+        if ($zapisane) {
+            (new NativeTexts($this->versions, $this->types))->sync($idShop);
+        }
+
         $this->addFlash(
             $zapisane ? 'success' : 'error',
             $zapisane
@@ -310,6 +316,11 @@ final class ConsentTypesController extends CmpController
         $odKiedy = $odKiedy !== '' ? $odKiedy . ' 00:00:00' : date('Y-m-d H:i:s');
 
         $wydane = $this->versions->publish($idType, $numer, $odKiedy, $tresci, $pdf['file']);
+
+        // Nowa treść trafia od razu na pola formularzy sklepu.
+        if ($wydane) {
+            (new NativeTexts($this->versions, $this->types))->sync($idShop);
+        }
 
         $this->addFlash(
             $wydane ? 'success' : 'error',
@@ -446,6 +457,7 @@ final class ConsentTypesController extends CmpController
 
         $idShop = Options::biezacySklep();
         $this->types->toggleActive($idType, $idShop);
+        (new NativeTexts($this->versions, $this->types))->sync($idShop);
 
         $typ = $this->types->find($idType, $idShop);
         $wlaczony = $typ !== null && (bool) $typ['active'];
@@ -499,10 +511,15 @@ final class ConsentTypesController extends CmpController
                 'where' => 'Checkout: PrestaShop’s own checkbox',
                 'how' => 'Shown through PS_CONDITIONS, pointing at CMS page '
                     . (int) \Configuration::get('PS_CONDITIONS_CMS_ID', null, null, $idShop)
-                    . '. The module does not add its own checkbox here. The page the setting points to is the same one this consent type links to, so the wording is already shared.',
+                    . '. The module writes the wording of the version in force as the checkbox text.',
                 'native' => true,
             ];
         } elseif ($typ['code'] === 'privacy_policy') {
+            $out[] = [
+                'where' => 'psgdpr: registration, customer account, contact form, product reviews, mail alerts',
+                'how' => 'The module writes the wording of the version in force into these psgdpr fields.',
+                'native' => true,
+            ];
             $out[] = [
                 'where' => 'Checkout and customer account forms: informational notice',
                 'how' => 'A plain notice next to the terms checkbox (no checkbox of its own: processing data to fulfil an order is not something the customer can decline).',
@@ -535,6 +552,19 @@ final class ConsentTypesController extends CmpController
             $out[] = [
                 'where' => 'Newsletter form',
                 'how' => 'Recorded for guests too, through actionNewsletterRegistrationBefore.',
+                'native' => true,
+            ];
+            $out[] = [
+                'where' => 'Newsletter checkbox in registration and checkout, psgdpr field of the newsletter form',
+                'how' => 'The module writes the wording of the version in force as the checkbox text.',
+                'native' => true,
+            ];
+        }
+
+        if ($typ['code'] === 'marketing_email') {
+            $out[] = [
+                'where' => 'Partner offers checkbox in registration and checkout',
+                'how' => 'Shown only while this consent type is switched on. The module writes the wording of the version in force as the checkbox text.',
                 'native' => true,
             ];
         }

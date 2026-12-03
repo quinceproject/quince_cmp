@@ -3052,6 +3052,56 @@
         <target>Strona projektu</target>
         <note>views/templates/admin/support.html.twig</note>
       </trans-unit>
+      <trans-unit id="7ea36f09c597cd2bcd672f5e929a80a3">
+        <source>Information clause</source>
+        <target>Klauzula informacyjna</target>
+        <note>views/templates/admin/settings.html.twig</note>
+      </trans-unit>
+      <trans-unit id="dcc7b0936404b5344c29789355b51740">
+        <source>Plain text under the contact, registration, checkout, newsletter, product review and mail alert forms. It has no checkbox and no version: it informs, it does not ask. Links: [text](cms:2) or [text](https://…).</source>
+        <target>Zwykły tekst pod formularzem kontaktu, rejestracji, kasy, newslettera, opinii o produkcie i powiadomień. Bez pola do zaznaczenia i bez wersji: informuje, o nic nie pyta. Odnośniki: [tekst](cms:2) albo [tekst](https://…).</target>
+        <note>views/templates/admin/settings.html.twig</note>
+      </trans-unit>
+      <trans-unit id="0beb0bea5badc82447a2c3df6cce300a">
+        <source>psgdpr %version% is active and shows its consent fields in the shop forms.</source>
+        <target>psgdpr %version% jest włączony i pokazuje swoje pola zgody w formularzach sklepu.</target>
+        <note>views/templates/admin/settings.html.twig</note>
+      </trans-unit>
+      <trans-unit id="b976a59527539d36878ad8fb829508ec">
+        <source>This module writes the wording of each published consent version into those fields, so change the wording here, not on the psgdpr screen.</source>
+        <target>Ten moduł wpisuje w te pola treść każdej wydanej wersji zgody, więc treść zmieniaj tutaj, nie na ekranie psgdpr.</target>
+        <note>views/templates/admin/settings.html.twig</note>
+      </trans-unit>
+      <trans-unit id="454c03f80f27c0e8f8854bdfe6d1318a">
+        <source>psgdpr: registration, customer account, contact form, product reviews, mail alerts</source>
+        <target>psgdpr: rejestracja, konto klienta, formularz kontaktowy, opinie o produktach, powiadomienia</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="2dd9611cd776f09ad1fd4c1c405ecf8b">
+        <source>The module writes the wording of the version in force into these psgdpr fields.</source>
+        <target>Moduł wpisuje w te pola psgdpr treść obowiązującej wersji.</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="5e79ce1bcb215bbd49a6941fe017b97c">
+        <source>Newsletter checkbox in registration and checkout, psgdpr field of the newsletter form</source>
+        <target>Pole newslettera w rejestracji i w kasie, pole psgdpr w formularzu newslettera</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="468e3a163bf5040ddbfbca66c445da6e">
+        <source>The module writes the wording of the version in force as the checkbox text.</source>
+        <target>Moduł wpisuje treść obowiązującej wersji jako napis przy polu.</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="b59534a441a7c9662b32d7b50376768e">
+        <source>Partner offers checkbox in registration and checkout</source>
+        <target>Pole ofert od partnerów w rejestracji i w kasie</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="50bbd19069494b2aecf9bb2217087ccc">
+        <source>Shown only while this consent type is switched on. The module writes the wording of the version in force as the checkbox text.</source>
+        <target>Widoczne tylko, gdy ten rodzaj zgody jest włączony. Moduł wpisuje treść obowiązującej wersji jako napis przy polu.</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
     </body>
   </file>
 </xliff>

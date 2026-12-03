@@ -43,6 +43,7 @@ use Quince\Cmp\Storage\Options;
 use Quince\Cmp\Storage\PdfStore;
 use Quince\Cmp\Storage\ConsentVersions;
 use Quince\Cmp\Front\BannerData;
+use Quince\Cmp\Front\ClauseText;
 use Quince\Cmp\Front\Blocker;
 use Quince\Cmp\Front\CookieList;
 use Quince\Cmp\Front\Signals;
@@ -95,7 +96,7 @@ class Quince_Cmp extends Module
     {
         $this->name = 'quince_cmp';
         $this->tab = 'administration';
-        $this->version = '0.4.10';
+        $this->version = '0.5.0';
         $this->author = 'Quince Project';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.2.0', 'max' => '9.99.99'];
@@ -141,7 +142,10 @@ class Quince_Cmp extends Module
             && $this->registerHook('actionFrontControllerSetMedia')
             && $this->registerHook('actionAuthentication')
             // Znacznik `[quince_cookies]` w treści stron CMS.
-            && $this->registerHook('filterCmsContent');
+            && $this->registerHook('filterCmsContent')
+            // Klauzula informacyjna pod formularzami, patrz `hookDisplayGDPRConsent()`.
+            && $this->registerHook('displayGDPRConsent')
+            && $this->registerHook('displayCustomerAccountForm');
     }
 
     /**
@@ -379,6 +383,45 @@ class Quince_Cmp extends Module
             'signals' => (new Signals())->forCodes($idShop, $idLang, $kody),
             'decided' => Visitor::stillValid($idShop),
         ];
+    }
+
+    /**
+     * Klauzula informacyjna pod formularzami modułów, w które psgdpr wstawia
+     * swoje pole zgody: kontakt, newsletter, opinie, powiadomienia o produkcie.
+     * Ten sam hook, więc stoi zawsze tuż pod polem psgdpr.
+     *
+     * @param array<string,mixed> $params
+     */
+    public function hookDisplayGDPRConsent(array $params): string
+    {
+        return $this->klauzulaInformacyjna();
+    }
+
+    /** Klauzula informacyjna pod formularzem rejestracji i danych klienta w kasie. */
+    public function hookDisplayCustomerAccountForm(): string
+    {
+        return $this->klauzulaInformacyjna();
+    }
+
+    private function klauzulaInformacyjna(): string
+    {
+        $idLang = (int) $this->context->language->id;
+        $tresc = Options::lang(Options::INFO_NOTICE, $idLang, '', (int) $this->context->shop->id);
+
+        if (trim($tresc) === '') {
+            return '';
+        }
+
+        // Akapity z pustych linii, odnośniki ze składni `[tekst](cel)`;
+        // reszta treści jest eskejpowana przez `ClauseText`.
+        $akapity = preg_split('/\R{2,}/u', trim($tresc)) ?: [];
+        $html = '';
+
+        foreach ($akapity as $akapit) {
+            $html .= '<p>' . nl2br(ClauseText::toHtml(trim($akapit), $idLang), false) . '</p>';
+        }
+
+        return '<div class="qcmp-info-notice">' . $html . '</div>';
     }
 
     /**

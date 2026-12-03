@@ -1,6 +1,7 @@
 {# Ustawienia modułu. Układ wg prototypy/Settings.dc.html #}
 {% extends '@Modules/quince_cmp/views/templates/admin/layout.html.twig' %}
 {% import '@Modules/quince_cmp/views/templates/admin/_macros/icons.html.twig' as icons %}
+{% import '@Modules/quince_cmp/views/templates/admin/_macros/fields.html.twig' as fields %}
 
 {% trans_default_domain 'Modules.Quincecmp.Admin' %}
 
@@ -103,6 +104,17 @@
 
             <div class="qc-line" style="margin:0">
                 {{ 'How long consent is kept for a visitor who never provided an email. Their record is tied to the browser, so it is worthless once that browser is gone.'|trans }}
+            </div>
+        </div>
+
+        {# --- klauzula informacyjna --- #}
+        <div class="qc-grid" style="padding:16px 18px">
+            <div class="qc-set-title" style="margin-bottom:8px">{{ 'Information clause'|trans }}</div>
+
+            {{ fields.multilangArea('info_notice', '', languages, infoNotice, '', '', 5) }}
+
+            <div class="qc-line" style="margin-top:8px">
+                {{ 'Plain text under the contact, registration, checkout, newsletter, product review and mail alert forms. It has no checkbox and no version: it informs, it does not ask. Links: [text](cms:2) or [text](https://…).'|trans }}
             </div>
         </div>
 
@@ -226,10 +238,10 @@
         {% if psgdpr.active %}
             <div class="qc-conflict">
                 <div class="qc-conflict-head">
-                    {{ 'psgdpr %version% is active and adds its own consent checkbox to the same forms.'|trans({'%version%': psgdpr.version}) }}
+                    {{ 'psgdpr %version% is active and shows its consent fields in the shop forms.'|trans({'%version%': psgdpr.version}) }}
                 </div>
                 <div class="qc-line" style="margin:0">
-                    {{ 'The customer sees the same question twice, and only one of the two answers lands in this log. Decide which module owns the consent fields before you go live.'|trans }}
+                    {{ 'This module writes the wording of each published consent version into those fields, so change the wording here, not on the psgdpr screen.'|trans }}
                 </div>
             </div>
         {% endif %}
