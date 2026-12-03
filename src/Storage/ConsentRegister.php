@@ -80,6 +80,7 @@ final class ConsentRegister
                 'version' => (string) $wiersz['version'],
                 'text_hash' => (string) $wiersz['text_hash'],
                 'granted' => (bool) $wiersz['granted'],
+                'status' => (string) ($wiersz['status'] ?? Schema::LOG_CONFIRMED),
                 'source' => (string) $wiersz['source'],
                 'origin' => (string) $wiersz['origin'],
                 'external_id' => (string) ($wiersz['external_id'] ?? ''),
@@ -225,6 +226,7 @@ final class ConsentRegister
                 SELECT `code`, `id_shop`, MAX(`id_cmp_log`) AS `ostatnie`
                 FROM `' . _DB_PREFIX_ . Schema::TABLE_LOG . '`
                 WHERE ' . self::tejOsoby($email, '') . ' AND `id_shop` IN (' . $this->sklepy($idShops) . ')
+                  AND `status` = "' . Schema::LOG_CONFIRMED . '"
                 GROUP BY `code`, `id_shop`
              ) o ON o.`ostatnie` = l.`id_cmp_log`
              ORDER BY l.`code` ASC'

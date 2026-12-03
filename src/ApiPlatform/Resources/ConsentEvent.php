@@ -107,4 +107,12 @@ class ConsentEvent
      * ponownie przy kolejnym odpytaniu (echo).
      */
     public string $externalId = '';
+
+    /**
+     * `confirmed`: zdarzenie zmienia stan zgody (udzielenie albo wycofanie).
+     * `pending`: prośba o zapis czeka na potwierdzenie linkiem z maila.
+     * `expired`: prośba nie została potwierdzona w czasie. Dwa ostatnie nie są
+     * ani zgodą, ani wycofaniem. Tylko do odczytu.
+     */
+    public string $status = 'confirmed';
 }

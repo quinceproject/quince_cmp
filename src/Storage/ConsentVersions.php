@@ -297,6 +297,7 @@ final class ConsentVersions
             'SELECT `version`, COUNT(*) AS `ile`
              FROM `' . _DB_PREFIX_ . Schema::TABLE_LOG . '`
              WHERE `code` = "' . pSQL($code) . '" AND `id_shop` = ' . $idShop . ' AND `granted` = 1
+               AND `status` = "' . Schema::LOG_CONFIRMED . '"
              GROUP BY `version`'
         ) ?: [];
 

@@ -138,6 +138,7 @@ final class ConsentTypes
              FROM `' . _DB_PREFIX_ . Schema::TABLE_LOG . '`
              WHERE `id_shop` = ' . $idShop . '
                AND `granted` = 1
+               AND `status` = "' . Schema::LOG_CONFIRMED . '"
                AND `date_add` >= DATE_SUB(NOW(), INTERVAL ' . self::OKNO_DNI . ' DAY)
              GROUP BY `code`'
         ) ?: [];

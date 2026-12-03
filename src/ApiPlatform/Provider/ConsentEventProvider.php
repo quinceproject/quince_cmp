@@ -111,6 +111,7 @@ final class ConsentEventProvider implements ProviderInterface
         $zdarzenie->origin = (string) $wiersz['origin'];
         $zdarzenie->shopId = (int) ($wiersz['id_shop'] ?? 0);
         $zdarzenie->externalId = (string) ($wiersz['external_id'] ?? '');
+        $zdarzenie->status = (string) ($wiersz['status'] ?? 'confirmed');
 
         return $zdarzenie;
     }

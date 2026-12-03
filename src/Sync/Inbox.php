@@ -213,6 +213,7 @@ final class Inbox
                AND `code` = "' . pSQL($kod) . '"
                AND `email` = "' . pSQL($email) . '"
                AND `origin` = "' . Schema::ORIGIN_SHOP . '"
+               AND `status` = "' . Schema::LOG_CONFIRMED . '"
              ORDER BY `date_add` DESC, `id_cmp_log` DESC'
         );
 

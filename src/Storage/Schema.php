@@ -94,6 +94,19 @@ final class Schema
      */
     public const ORIGIN_STAFF = 'staff';
 
+    /**
+     * Stan wpisu w dzienniku. Wartości kolumny `status` w `_log`.
+     *
+     * `confirmed` to zdarzenie, które zmienia stan zgody (udzielenie albo
+     * wycofanie). `pending` to prośba o zapis, która czeka na potwierdzenie
+     * linkiem z maila (double opt-in), a `expired` to prośba, której nikt nie
+     * potwierdził w czasie. Dwa ostatnie nie są ani zgodą, ani wycofaniem:
+     * stan bieżący liczy się wyłącznie z `confirmed`.
+     */
+    public const LOG_CONFIRMED = 'confirmed';
+    public const LOG_PENDING = 'pending';
+    public const LOG_EXPIRED = 'expired';
+
     /** Kierunek wymiany. Wartości kolumny `direction` w `_sync`. */
     public const DIRECTION_OUT = 'out';
     public const DIRECTION_IN = 'in';
@@ -136,6 +149,9 @@ final class Schema
         self::TABLE_LOG => [
             'id_employee' => 'INT(11) UNSIGNED NOT NULL DEFAULT 0',
             'note' => 'VARCHAR(255) NOT NULL DEFAULT ""',
+            /* Czy wpis jest zgodą, czy tylko prośbą o nią (patrz `LOG_*`).
+               Wpisy sprzed tej kolumny są zgodami, stąd wartość domyślna. */
+            'status' => 'VARCHAR(16) NOT NULL DEFAULT "confirmed"',
         ],
         self::TABLE_TYPE => [
             'cm_functionality_storage' => 'TINYINT(1) UNSIGNED NOT NULL DEFAULT 0',
@@ -369,6 +385,7 @@ final class Schema
                 `id_employee` INT(11) UNSIGNED NOT NULL DEFAULT 0,
                 `note` VARCHAR(255) NOT NULL DEFAULT "",
                 `external_id` VARCHAR(64) NOT NULL DEFAULT "",
+                `status` VARCHAR(16) NOT NULL DEFAULT "' . self::LOG_CONFIRMED . '",
                 `date_add` DATETIME NOT NULL,
                 PRIMARY KEY (`id_cmp_log`),
                 KEY `idx_email_code_date` (`email`, `code`, `date_add`),

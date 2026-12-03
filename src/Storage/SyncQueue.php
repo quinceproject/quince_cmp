@@ -198,7 +198,10 @@ final class SyncQueue
     private function zakres(array $idShops, array $kody): string
     {
         $warunek = 'l.`id_shop` IN (' . implode(',', array_map('intval', $idShops)) . ')'
-            . ' AND l.`origin` = "' . Schema::ORIGIN_SHOP . '"';
+            . ' AND l.`origin` = "' . Schema::ORIGIN_SHOP . '"'
+            // Prośba czekająca na potwierdzenie i jej wygaśnięcie nie są zgodą
+            // ani wycofaniem, więc nie wychodzą do odbiorcy.
+            . ' AND l.`status` = "' . Schema::LOG_CONFIRMED . '"';
 
         if ($kody !== []) {
             $warunek .= ' AND l.`code` IN ("' . implode('","', array_map('pSQL', $kody)) . '")';

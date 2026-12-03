@@ -42,15 +42,22 @@ final class ConsentLog
      * zapisu; wywołujący ich nie podaje. Brak opublikowanej wersji nie blokuje
      * zapisu: zdarzenie trafia do dziennika z pustym numerem wersji.
      *
+     * `status` (domyślnie `confirmed`, patrz `Schema::LOG_*`): tylko wpis
+     * potwierdzony zmienia stan zgody, flagę na koncie klienta i trafia do
+     * wymiany. `date_add` w kontekście podaje chwilę zdarzenia, gdy była inna
+     * niż chwila zapisu (potwierdzenie kliknięte w mailu, odczytane później).
+     *
      * @param array{
      *     email?:string, id_customer?:int, visitor_key?:string, source?:string,
-     *     form_id?:string, ip?:string, user_agent?:string, origin?:string, external_id?:string
+     *     form_id?:string, ip?:string, user_agent?:string, origin?:string, external_id?:string,
+     *     status?:string, date_add?:string
      * } $kontekst
      */
     public function record(string $code, bool $granted, int $idShop, int $idLang, array $kontekst = []): bool
     {
         $wersja = $this->obowiazujacaWersja($code, $idShop, $idLang);
-        $teraz = date('Y-m-d H:i:s');
+        $teraz = (string) ($kontekst['date_add'] ?? '') !== '' ? (string) $kontekst['date_add'] : date('Y-m-d H:i:s');
+        $status = (string) ($kontekst['status'] ?? Schema::LOG_CONFIRMED);
 
         $zapisane = (bool) Db::getInstance()->insert(Schema::TABLE_LOG, [
             'id_shop' => $idShop,
@@ -70,10 +77,11 @@ final class ConsentLog
             'external_id' => pSQL((string) ($kontekst['external_id'] ?? '')),
             'id_employee' => (int) ($kontekst['id_employee'] ?? 0),
             'note' => pSQL(substr((string) ($kontekst['note'] ?? ''), 0, 255)),
+            'status' => pSQL($status),
             'date_add' => pSQL($teraz),
         ]);
 
-        if ($zapisane) {
+        if ($zapisane && $status === Schema::LOG_CONFIRMED) {
             $this->doWysylki((int) Db::getInstance()->Insert_ID(), $code, $granted, $idShop, $teraz, $wersja, $kontekst);
             $this->pushToCore($code, $granted, $idShop, (int) ($kontekst['id_customer'] ?? 0));
         }
@@ -171,6 +179,7 @@ final class ConsentLog
         $ostatnie = Db::getInstance()->getValue(
             'SELECT `granted` FROM `' . _DB_PREFIX_ . Schema::TABLE_LOG . '`
              WHERE `code` = "' . pSQL($code) . '" AND `id_shop` = ' . $idShop . ' AND ' . $warunek . '
+               AND `status` = "' . Schema::LOG_CONFIRMED . '"
              ORDER BY `date_add` DESC, `id_cmp_log` DESC'
         );
 
@@ -260,6 +269,7 @@ final class ConsentLog
             'SELECT `code`, `granted`, `date_add`, `source`
              FROM `' . _DB_PREFIX_ . Schema::TABLE_LOG . '`
              WHERE `id_shop` = ' . $idShop . ' AND (' . implode(' OR ', $warunki) . ')
+               AND `status` = "' . Schema::LOG_CONFIRMED . '"
              ORDER BY `date_add` ASC, `id_cmp_log` ASC'
         ) ?: [];
 
@@ -277,6 +287,45 @@ final class ConsentLog
         }
 
         return $out;
+    }
+
+    /**
+     * Kody, dla których ostatni wpis tej osoby to prośba czekająca na
+     * potwierdzenie (`pending`). Potwierdzenie, wygaśnięcie i wycofanie są
+     * późniejszymi wpisami, więc same zdejmują kod z tej listy.
+     *
+     * @return array<int,string>
+     */
+    public function oczekujace(int $idShop, int $idCustomer, string $email): array
+    {
+        $warunki = [];
+
+        if ($idCustomer > 0) {
+            $warunki[] = '`id_customer` = ' . $idCustomer;
+        }
+
+        if ($email !== '') {
+            $warunki[] = '`email` = "' . pSQL($email) . '"';
+        }
+
+        if ($warunki === []) {
+            return [];
+        }
+
+        $wiersze = Db::getInstance()->executeS(
+            'SELECT `code`, `status`
+             FROM `' . _DB_PREFIX_ . Schema::TABLE_LOG . '`
+             WHERE `id_shop` = ' . $idShop . ' AND (' . implode(' OR ', $warunki) . ')
+             ORDER BY `id_cmp_log` ASC'
+        ) ?: [];
+
+        $ostatni = [];
+
+        foreach ($wiersze as $wiersz) {
+            $ostatni[(string) $wiersz['code']] = (string) $wiersz['status'];
+        }
+
+        return array_keys(array_filter($ostatni, static fn (string $s): bool => $s === Schema::LOG_PENDING));
     }
 
     /** Adres klienta z uwzględnieniem nagłówków proxy, przez `Tools::getRemoteAddr()`. */

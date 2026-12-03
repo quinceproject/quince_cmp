@@ -4,6 +4,24 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-03
+
+### Added
+
+- **Sign-ups confirmed by email (double opt-in)**: when another module says that a sign-up
+  in the customer's language waits for a click in an email (hook
+  `actionQuinceConsentNeedsConfirmation`), a box the customer ticks in the shop is a request,
+  not a consent. Registration, the guest account in checkout, the account settings and the
+  newsletter block keep the customer flag and the newsletter list entry off, log the request
+  as `pending` and hand it on (`actionQuinceConsentPending`). The consent and the flag come
+  with the confirmation (`confirmConsent()`, with the time of the click), a request without a
+  click lapses (`expireConsent()`, not a withdrawal), and an unsubscribe made outside the shop
+  comes back with `withdrawConsent()`. Staff in the back office and outside systems still
+  record the consent at once. Without such a module nothing changes.
+- **Consent log status**: each entry is `confirmed`, `pending` or `expired`. The current
+  state, the customer flag, the exchange and the consent counts use only `confirmed`. The
+  consent events API returns the `status` field.
+
 ## [0.5.1] - 2026-12-03
 
 ### Added

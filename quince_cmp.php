@@ -35,6 +35,7 @@ if (file_exists(__DIR__ . '/vendor/autoload.php')) {
 }
 
 use Quince\Cmp\Front\CoreBridge;
+use Quince\Cmp\Front\DoubleOptIn;
 use Quince\Cmp\Integration\Engine;
 use Quince\Cmp\Scan\Scanner;
 use Quince\Cmp\Storage\ConsentLog;
@@ -97,7 +98,7 @@ class Quince_Cmp extends Module
     {
         $this->name = 'quince_cmp';
         $this->tab = 'administration';
-        $this->version = '0.5.1';
+        $this->version = '0.6.0';
         $this->author = 'Quince Project';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.2.0', 'max' => '9.99.99'];
@@ -135,6 +136,10 @@ class Quince_Cmp extends Module
             && $this->registerHook('actionCustomerAccountUpdate')
             && $this->registerHook('actionNewsletterRegistrationBefore')
             && $this->registerHook('actionNewsletterRegistrationAfter')
+            // Zapis czekający na potwierdzenie z maila, patrz `Front\DoubleOptIn`.
+            && self::zalozHakiPotwierdzenia()
+            && $this->registerHook('actionObjectCustomerAddBefore')
+            && $this->registerHook('actionObjectCustomerUpdateBefore')
             // Panel: sekcja ze zgodami na karcie klienta w rdzeniu.
             && $this->registerHook('displayAdminCustomers')
             // Front: sygnaly Consent Mode i warstwa dla innych modulow.
@@ -182,6 +187,8 @@ class Quince_Cmp extends Module
      */
     public function hookDisplayHeader(): string
     {
+        $this->stanPotwierdzenDlaMotywu();
+
         if (!Options::bool(Options::BLOCKING_ON, true, (int) $this->context->shop->id)
             && !Options::bool(Options::BANNER_ON, false, (int) $this->context->shop->id)) {
             return '';
@@ -387,6 +394,95 @@ class Quince_Cmp extends Module
     }
 
     /**
+     * Potwierdzenie zapisu linkiem z maila (double opt-in), zgłoszone przez
+     * moduł, który ten mail wysłał. Dopiero teraz w dzienniku jest zgoda,
+     * a flaga na koncie klienta i wpis na liście newslettera się zapalają.
+     *
+     *     Module::getInstanceByName('quince_cmp')->confirmConsent('newsletter', $email, 1, '2026-12-04 10:15:00');
+     *
+     * @param string $confirmedAt chwila kliknięcia w link, nie chwila odczytu
+     *
+     * @return bool czy zgoda została dopisana (false, gdy już była)
+     */
+    public function confirmConsent(string $code, string $email, int $idShop, string $confirmedAt, string $source = DoubleOptIn::SOURCE_CONFIRMED): bool
+    {
+        return (new DoubleOptIn())->confirm($code, $email, $idShop, $confirmedAt, $source);
+    }
+
+    /**
+     * Prośba o zapis, której nikt nie potwierdził w czasie. Nie jest wycofaniem.
+     *
+     * @return bool czy była prośba do wygaszenia
+     */
+    public function expireConsent(string $code, string $email, int $idShop): bool
+    {
+        return (new DoubleOptIn())->expire($code, $email, $idShop);
+    }
+
+    /**
+     * Wycofanie zrobione poza sklepem, np. wypis linkiem z maila.
+     *
+     * @return bool czy zgoda była i została wycofana
+     */
+    public function withdrawConsent(string $code, string $email, int $idShop, string $source): bool
+    {
+        return (new DoubleOptIn())->withdraw($code, $email, $idShop, $source);
+    }
+
+    /** Bieżący stan zgody osoby po adresie: true, false albo null, gdy nigdy nie decydowała. */
+    public function consentOf(string $code, string $email, int $idShop): ?bool
+    {
+        return (new DoubleOptIn())->stan($code, $email, $idShop);
+    }
+
+    /**
+     * Dla motywu: czy zapis na newsletter czeka na potwierdzenie z maila
+     * (`qcmp_confirm_newsletter`) i które zgody zalogowanego klienta czekają
+     * teraz na kliknięcie w link (`qcmp_pending`).
+     */
+    private function stanPotwierdzenDlaMotywu(): void
+    {
+        $idShop = (int) $this->context->shop->id;
+        $klient = $this->context->customer;
+        $oczekujace = [];
+
+        if ($klient instanceof Customer && $klient->isLogged()) {
+            $oczekujace = (new DoubleOptIn())->oczekujaceKlienta($klient, $idShop);
+        }
+
+        $this->context->smarty->assign([
+            'qcmp_confirm_newsletter' => DoubleOptIn::wymaga('newsletter', $idShop),
+            'qcmp_pending' => $oczekujace,
+        ]);
+    }
+
+    /**
+     * Haki, którymi moduł obsługujący potwierdzenie z maila rozmawia z CMP.
+     *
+     * Hak trzeba założyć w bazie, zanim jakikolwiek moduł się do niego
+     * podepnie: `registerHook()` dla nieznanej nazwy w PrestaShopie 9 tego
+     * nie robi niezawodnie.
+     */
+    public static function zalozHakiPotwierdzenia(): bool
+    {
+        foreach (['actionQuinceConsentNeedsConfirmation', 'actionQuinceConsentPending'] as $nazwa) {
+            if ((int) Hook::getIdByName($nazwa, false) > 0) {
+                continue;
+            }
+
+            $hook = new Hook();
+            $hook->name = $nazwa;
+            $hook->title = $nazwa;
+
+            if (!$hook->add()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
      * Klauzula informacyjna pod formularzami modułów, w które psgdpr wstawia
      * swoje pole zgody: kontakt, newsletter, opinie, powiadomienia o produkcie.
      * Ten sam hook, więc stoi zawsze tuż pod polem psgdpr.
@@ -488,6 +584,36 @@ class Quince_Cmp extends Module
 
         if ($klient instanceof Customer) {
             $this->most()->recordCustomer($klient, ConsentLog::SOURCE_REGISTRATION);
+            (new DoubleOptIn())->poZapisieKlienta($klient, ConsentLog::SOURCE_REGISTRATION);
+        }
+    }
+
+    /**
+     * Przed założeniem konta: zaznaczenie, które wymaga potwierdzenia z maila,
+     * nie trafia na konto, tylko czeka (patrz `Front\DoubleOptIn`).
+     *
+     * @param array{object?:object} $params
+     */
+    public function hookActionObjectCustomerAddBefore(array $params): void
+    {
+        $klient = $params['object'] ?? null;
+
+        if ($klient instanceof Customer) {
+            (new DoubleOptIn())->przedZapisemKlienta($klient);
+        }
+    }
+
+    /**
+     * Przed zapisem zmian konta, z tego samego powodu co przy zakładaniu.
+     *
+     * @param array{object?:object} $params
+     */
+    public function hookActionObjectCustomerUpdateBefore(array $params): void
+    {
+        $klient = $params['object'] ?? null;
+
+        if ($klient instanceof Customer) {
+            (new DoubleOptIn())->przedZapisemKlienta($klient);
         }
     }
 
@@ -502,6 +628,7 @@ class Quince_Cmp extends Module
 
         if ($klient instanceof Customer) {
             $this->most()->recordCustomer($klient, ConsentLog::SOURCE_ACCOUNT);
+            (new DoubleOptIn())->poZapisieKlienta($klient, ConsentLog::SOURCE_ACCOUNT);
         }
     }
 
@@ -521,7 +648,13 @@ class Quince_Cmp extends Module
         $wypisanie = (int) ($params['action'] ?? 0) === 1;
         $newsletter = Module::getInstanceByName('ps_emailsubscription');
 
-        if (!$wypisanie || !Validate::isEmail($email) || !$newsletter || !method_exists($newsletter, 'isNewsletterRegistered')) {
+        if (!$wypisanie) {
+            (new DoubleOptIn())->przedZapisemZBloku($email, (int) $this->context->shop->id);
+
+            return;
+        }
+
+        if (!Validate::isEmail($email) || !$newsletter || !method_exists($newsletter, 'isNewsletterRegistered')) {
             return;
         }
 
@@ -550,6 +683,15 @@ class Quince_Cmp extends Module
     public function hookActionNewsletterRegistrationAfter(array $params): void
     {
         if ((int) ($params['action'] ?? 0) !== 0 || !empty($params['error'])) {
+            return;
+        }
+
+        // Zapis czekający na potwierdzenie z maila nie jest jeszcze zgodą.
+        if ((new DoubleOptIn())->zapisZBloku(
+            trim((string) ($params['email'] ?? '')),
+            (int) $this->context->shop->id,
+            (int) $this->context->language->id
+        )) {
             return;
         }
 
