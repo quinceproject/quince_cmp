@@ -4,6 +4,15 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.1] - 2026-12-03
+
+### Fixed
+
+- **Update from 0.5.x**: the update stopped with "Call to undefined method
+  Quince_Cmp::zalozHakiPotwierdzenia()" and left the consent log without the `status`
+  column. During an update PrestaShop still runs the old module classes, so the update
+  script now does everything on its own (column, hooks) and calls no module class.
+
 ## [0.6.0] - 2026-12-03
 
 ### Added

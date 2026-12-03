@@ -22,20 +22,38 @@ if (!defined('_PS_VERSION_')) {
  *    w bazie, żeby moduł wysyłający mail mógł się do nich podpiąć;
  * 3. haki przed zapisem konta klienta.
  *
- * Hooki wpisujemy sami, bez `registerHook()`, z tego samego powodu co
- * w 0.4.7: w trakcie aktualizacji obiekt modułu to jeszcze stara klasa.
+ * Skrypt nie woła żadnej klasy modułu. W trakcie aktualizacji PrestaShop ma
+ * jeszcze w pamięci stare klasy (moduł i jego `src/`), więc nowej metody albo
+ * nowej kolumny w liście `Schema` by tam nie było. W 0.6.0 tak właśnie się
+ * stało: aktualizacja przerwała się na wywołaniu nieistniejącej metody.
  */
 function upgrade_module_0_6_0(Module $module): bool
 {
-    if (!(new Quince\Cmp\Storage\Schema())->uzupelnijKolumny()) {
-        return false;
-    }
-
-    if (!Quince_Cmp::zalozHakiPotwierdzenia()) {
-        return false;
-    }
-
     $db = Db::getInstance();
+    $tabela = _DB_PREFIX_ . 'quince_cmp_log';
+
+    $kolumny = $db->executeS('SHOW COLUMNS FROM `' . $tabela . '` LIKE "status"', true, false);
+
+    if (is_array($kolumny) && $kolumny === []
+        && !$db->execute('ALTER TABLE `' . $tabela . '` ADD COLUMN `status` VARCHAR(16) NOT NULL DEFAULT "confirmed"')) {
+        return false;
+    }
+
+    // Haki, którymi rozmawia z nami moduł wysyłający mail: tylko w bazie,
+    // bez podpinania CMP.
+    foreach (['actionQuinceConsentNeedsConfirmation', 'actionQuinceConsentPending'] as $nazwa) {
+        if ((int) Hook::getIdByName($nazwa, false) > 0) {
+            continue;
+        }
+
+        $hook = new Hook();
+        $hook->name = $nazwa;
+        $hook->title = $nazwa;
+
+        if (!$hook->add()) {
+            return false;
+        }
+    }
 
     foreach (['actionObjectCustomerAddBefore', 'actionObjectCustomerUpdateBefore'] as $nazwa) {
         $idHook = (int) Hook::getIdByName($nazwa, false);

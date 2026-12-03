@@ -98,7 +98,7 @@ class Quince_Cmp extends Module
     {
         $this->name = 'quince_cmp';
         $this->tab = 'administration';
-        $this->version = '0.6.0';
+        $this->version = '0.6.1';
         $this->author = 'Quince Project';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.2.0', 'max' => '9.99.99'];
