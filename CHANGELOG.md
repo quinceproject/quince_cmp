@@ -4,6 +4,14 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.2] - 2026-12-06
+
+### Fixed
+
+- **Customer page in the back office**: the "Quince consents" card takes its share of
+  the row like the cards next to it (for example the wishlist), instead of only the
+  width of its own table.
+
 ## [0.6.1] - 2026-12-03
 
 ### Fixed

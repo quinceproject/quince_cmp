@@ -5,7 +5,12 @@
  # sam `.card`/`.card-header`/`.table`, żeby nie wyglądało jak doklejony
  # element obcy. Wyłącznie podgląd: zgodę wyraża klient, admin tu niczego
  # nie zmienia.
+ #
+ # Opakowanie `.col`, jak w karcie listy życzeń (blockwishlist): rdzeń stawia
+ # wyniki tego hooka w jednym wierszu siatki, a bez kolumny karta brała tylko
+ # szerokość treści, więc sąsiednie karty miały różną szerokość.
  #}
+<div class="col">
 <div class="card quince-cmp-customer-card">
     <h3 class="card-header">
         <i class="material-icons">verified_user</i>
@@ -54,4 +59,5 @@
             </p>
         {% endif %}
     </div>
+</div>
 </div>
