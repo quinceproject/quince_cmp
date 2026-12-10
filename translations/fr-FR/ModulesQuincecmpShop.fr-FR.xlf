@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="ModulesQuincecmpShop" source-language="en-US" target-language="fr-FR" datatype="plaintext">
+    <body>
+      <trans-unit id="49ee3087348e8d44e1feda1917443987">
+        <source>Name</source>
+        <target>Nom</target>
+        <note>src/Front/CookieList.php</note>
+      </trans-unit>
+      <trans-unit id="27703c8f150ac4bb0a3a83a7857353af">
+        <source>Provider</source>
+        <target>Fournisseur</target>
+        <note>src/Front/CookieList.php</note>
+      </trans-unit>
+      <trans-unit id="1a10be3692cec335c74387f33221a6fa">
+        <source>Lifetime</source>
+        <target>Durée de conservation</target>
+        <note>src/Front/CookieList.php</note>
+      </trans-unit>
+      <trans-unit id="261addf78c7b2c961032b3dd08ba0b1f">
+        <source>Purpose</source>
+        <target>Finalité</target>
+        <note>src/Front/CookieList.php</note>
+      </trans-unit>
+      <trans-unit id="de31291360fc7b4f832afcc772a889bd">
+        <source>Always active</source>
+        <target>Toujours actif</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="d3d2e617335f08df83599665eef8a418">
+        <source>Close</source>
+        <target>Fermer</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="56c34c6410dd45c5cec44149ad0ce037">
+        <source>Privacy policy</source>
+        <target>Politique de confidentialité</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="438960bba156cdeb3696bb26b39ba3ca">
+        <source>%count% day|%count% days</source>
+        <target>%count% jour|%count% jours</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="64bcc89c6e48e7dc5056804a835a9526">
+        <source>%count% hour|%count% hours</source>
+        <target>%count% heure|%count% heures</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="abc357295aa3a32cf573f251a043a9a6">
+        <source>%count% minute|%count% minutes</source>
+        <target>%count% minute|%count% minutes</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="11f9143c1e04db978d6b84a636b6e01c">
+        <source>%count% month|%count% months</source>
+        <target>%count% mois|%count% mois</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="af0204f5922cf77cebb4a3d07fee4f38">
+        <source>%count% year|%count% years</source>
+        <target>%count% an|%count% ans</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="21d6f40cfb511982e4424e0e250a9557">
+        <source>session</source>
+        <target>session</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="6adcae4fcf249a8f6fcbaeffcde912dc">
+        <source>until deleted</source>
+        <target>jusqu'à suppression</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="b5a7adde1af5c87d7fd797b6245c2a39">
+        <source>Description</source>
+        <target>Description</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

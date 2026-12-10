@@ -24,7 +24,7 @@
       </trans-unit>
       <trans-unit id="c459f36dccfabc96e4bff198b4183a75">
         <source>%count% days</source>
-        <target>dni: %count%</target>
+        <target>dni (%count%)</target>
         <note>views/templates/admin/sync.html.twig</note>
       </trans-unit>
       <trans-unit id="a50516a7b078bb838ac1b9e8d94284c3">
