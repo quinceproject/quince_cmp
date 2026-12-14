@@ -532,6 +532,11 @@
         <target>Consentimentos e cookies</target>
         <note>quince_cmp.php</note>
       </trans-unit>
+      <trans-unit id="cb63989a562d79ce8ef013802f31ac59">
+        <source>Consents and cookies</source>
+        <target>Consentimentos e cookies</target>
+        <note>quince_cmp.php</note>
+      </trans-unit>
       <trans-unit id="706f10887bbeb729378c706eee126fa7">
         <source>Cookie</source>
         <target>Cookie</target>
@@ -3101,6 +3106,335 @@
         <source>Shown only while this consent type is switched on. The module writes the wording of the version in force as the checkbox text.</source>
         <target>Mostrada apenas enquanto este tipo de consentimento estiver ativado. O módulo escreve o texto da versão em vigor como texto da caixa de verificação.</target>
         <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <!-- Karta rodzaju zgody: zakładki (consent_type.html.twig, ConsentTypesController::ZAKLADKI) -->
+      <trans-unit id="f15c1cae7882448b3fb0404682e17e61">
+        <source>Content</source>
+        <target>Conteúdo</target>
+        <note>views/templates/admin/consent_type.html.twig</note>
+      </trans-unit>
+      <trans-unit id="f6a738f75f76f62a241636eca02cd87d">
+        <source>Version history</source>
+        <target>Histórico de versões</target>
+        <note>views/templates/admin/consent_type.html.twig</note>
+      </trans-unit>
+      <trans-unit id="ace382a01c3f3f031b1d52f6d86b1061">
+        <source>Where it appears</source>
+        <target>Onde aparece</target>
+        <note>views/templates/admin/consent_type.html.twig</note>
+      </trans-unit>
+      <!-- Karta rodzaju zgody: lista „Odzwierciedlaj w koncie klienta” (ConsentTypesController::POLA_CORE) -->
+      <trans-unit id="87085c75207c1cac0fdbeab7810ac299">
+        <source>Newsletter subscription (ps_customer.newsletter)</source>
+        <target>Subscrição da newsletter (ps_customer.newsletter)</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="b454acd9b2672070a7da5a9d64bc5aef">
+        <source>Partner offers by e-mail (ps_customer.optin)</source>
+        <target>Ofertas de parceiros por e-mail (ps_customer.optin)</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <!-- Karta rodzaju zgody, zakładka „Gdzie się pojawia” (ConsentTypesController::gdzieWystepuje, where/how) -->
+      <trans-unit id="5f28227235686034131f4f467a61142f">
+        <source>Checkout: PrestaShop’s own checkbox</source>
+        <target>Checkout: caixa de seleção própria do PrestaShop</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="489877b259636e523e62868ddfdfeba6">
+        <source>Shown through PS_CONDITIONS, pointing at CMS page %id%. The module writes the wording of the version in force as the checkbox text.</source>
+        <target>Mostrado através de PS_CONDITIONS, que aponta para a página CMS %id%. O módulo escreve o texto da versão em vigor como texto da caixa de seleção.</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="058e1ff94ad46bbb6d2b2b84fc2d803b">
+        <source>Checkout and customer account forms: informational notice</source>
+        <target>Formulários do checkout e da conta de cliente: aviso informativo</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="8ff45287ce0287c808d765c2f1b1a8a2">
+        <source>A plain notice next to the terms checkbox (no checkbox of its own: processing data to fulfil an order is not something the customer can decline).</source>
+        <target>Um simples aviso junto à caixa de seleção dos termos (sem caixa de seleção própria: o cliente não pode recusar o tratamento dos dados necessários para executar uma encomenda).</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="93b096a9949ef19f6e280fe212cac187">
+        <source>Recorded on every order, registration and account update</source>
+        <target>Registado em cada encomenda, registo de conta e alteração de dados da conta</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="d98b810ac55dcaeaeb7e0c205192e335">
+        <source>Unconditional: recording does not depend on any checkbox, native or otherwise.</source>
+        <target>Incondicional: o registo não depende de nenhuma caixa de seleção, nem do PrestaShop nem de outra.</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="6ff063fbc860a79759a7369ac32cee22">
+        <source>Checkout</source>
+        <target>Checkout</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="ad6be4338584b820846f3ba34729a979">
+        <source>Added to the conditions to approve through the native termsAndConditions hook. The order cannot be placed without it.</source>
+        <target>Adicionado às condições a aceitar através do hook nativo termsAndConditions. Sem ele não é possível concluir a encomenda.</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="fd58f6e81cd81ec0a5dbddfdde9e29fa">
+        <source>Registration and customer account</source>
+        <target>Registo e conta de cliente</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="861cc374fc13cda56a83e86cccea083d">
+        <source>Mirrors ps_customer.%field%. PrestaShop keeps the current state, we record the history.</source>
+        <target>Reflete ps_customer.%field%. O PrestaShop guarda o estado atual; nós registamos o histórico.</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="dd564cda952566be3805b2a0c3a5d929">
+        <source>Newsletter form</source>
+        <target>Formulário da newsletter</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="6fc687461badef8e28b36bc08ae9a519">
+        <source>Recorded for guests too, through actionNewsletterRegistrationBefore.</source>
+        <target>Registado também para visitantes, através de actionNewsletterRegistrationBefore.</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="614c8dbe1514aaeb8f6c41fc49e0db32">
+        <source>Cookie banner</source>
+        <target>Banner de cookies</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <trans-unit id="6d6b63d64221d16d41250821ecede6f3">
+        <source>Not built yet. The banner screen is still to come.</source>
+        <target>Ainda não está pronto. O ecrã do banner ainda vai ser criado.</target>
+        <note>src/Controller/Admin/ConsentTypesController.php</note>
+      </trans-unit>
+      <!-- Wgrywanie PDF wersji zgody: komunikaty błędów (src/Storage/PdfStore.php, tłumaczone w ConsentTypesController) -->
+      <trans-unit id="490fd46ad17429e29ed0cb48ea1ed491">
+        <source>The upload did not arrive.</source>
+        <target>O ficheiro não chegou.</target>
+        <note>src/Storage/PdfStore.php</note>
+      </trans-unit>
+      <trans-unit id="4db682f407bb1e674429a52c88420e4a">
+        <source>The file is empty or larger than 10 MB.</source>
+        <target>O ficheiro está vazio ou tem mais de 10 MB.</target>
+        <note>src/Storage/PdfStore.php</note>
+      </trans-unit>
+      <trans-unit id="e30c975b738a84c90f49e329c2d7e830">
+        <source>The file could not be opened.</source>
+        <target>Não foi possível abrir o ficheiro.</target>
+        <note>src/Storage/PdfStore.php</note>
+      </trans-unit>
+      <trans-unit id="6765ec2f556023feb94bf78bec848656">
+        <source>This is not a PDF file.</source>
+        <target>Este não é um ficheiro PDF.</target>
+        <note>src/Storage/PdfStore.php</note>
+      </trans-unit>
+      <trans-unit id="1c17fb15aa30ccaa5005daa56b54e445">
+        <source>The storage directory could not be created.</source>
+        <target>Não foi possível criar a pasta para os ficheiros.</target>
+        <note>src/Storage/PdfStore.php</note>
+      </trans-unit>
+      <trans-unit id="ef5986c666d4abf90dc2958d98f81b08">
+        <source>The file could not be saved.</source>
+        <target>Não foi possível guardar o ficheiro.</target>
+        <note>src/Storage/PdfStore.php</note>
+      </trans-unit>
+      <!-- Baner: wgrywanie własnej ikony SVG przycisku, komunikaty błędów (src/Ui/SvgUpload.php, tłumaczone w BannerController) -->
+      <trans-unit id="fdfbc0e452883557f0cb1d1ec8ebdde1">
+        <source>The file is larger than 32 kB. An icon needs a fraction of that.</source>
+        <target>O ficheiro tem mais de 32 kB. Um ícone precisa de uma fração disso.</target>
+        <note>src/Ui/SvgUpload.php</note>
+      </trans-unit>
+      <trans-unit id="72850a2e75054f02f2cf4144107f2d54">
+        <source>This is not an SVG file.</source>
+        <target>Este não é um ficheiro SVG.</target>
+        <note>src/Ui/SvgUpload.php</note>
+      </trans-unit>
+      <trans-unit id="b17b229c767d0e362d897ed5aa5f48a4">
+        <source>The file declares a document type. An icon has no use for one.</source>
+        <target>O ficheiro declara um tipo de documento (DOCTYPE). Um ícone não precisa disso.</target>
+        <note>src/Ui/SvgUpload.php</note>
+      </trans-unit>
+      <trans-unit id="9c63174c28ebf2141bafce04ecca38d7">
+        <source>The file could not be read as XML.</source>
+        <target>Não foi possível ler o ficheiro como XML.</target>
+        <note>src/Ui/SvgUpload.php</note>
+      </trans-unit>
+      <trans-unit id="999eb41ccfc406bb0a853a1dfd95fb83">
+        <source>The root element is not &lt;svg&gt;.</source>
+        <target>O elemento raiz não é &lt;svg&gt;.</target>
+        <note>src/Ui/SvgUpload.php</note>
+      </trans-unit>
+      <trans-unit id="94c97c9d79a3e2e93159a14d30393fab">
+        <source>The file has no viewBox, so it cannot be scaled to the button.</source>
+        <target>O ficheiro não tem viewBox, por isso não pode ser ajustado ao botão.</target>
+        <note>src/Ui/SvgUpload.php</note>
+      </trans-unit>
+      <trans-unit id="60e5a65ba21b65d4f33cd8a71199ee3d">
+        <source>Nothing was left after cleaning the file.</source>
+        <target>Não sobrou nada depois de limpar o ficheiro.</target>
+        <note>src/Ui/SvgUpload.php</note>
+      </trans-unit>
+      <!-- Baner: przełączniki podglądu warstwy i urządzenia (banner.html.twig, mapy renderowane przez |trans) -->
+      <trans-unit id="5ab5764b458bd4674dffe82c5f1cda53">
+        <source>Layer 1</source>
+        <target>Camada 1</target>
+        <note>views/templates/admin/banner.html.twig</note>
+      </trans-unit>
+      <trans-unit id="0d5a8f512ae075b876e8bb239d6be642">
+        <source>Layer 2</source>
+        <target>Camada 2</target>
+        <note>views/templates/admin/banner.html.twig</note>
+      </trans-unit>
+      <trans-unit id="2310408a63388fe57e3a4177168a8798">
+        <source>Desktop</source>
+        <target>Computador</target>
+        <note>views/templates/admin/banner.html.twig</note>
+      </trans-unit>
+      <trans-unit id="87d17f4624a514e81dc7c8e016a7405c">
+        <source>Mobile</source>
+        <target>Telemóvel</target>
+        <note>views/templates/admin/banner.html.twig</note>
+      </trans-unit>
+      <!-- Dziennik zgód: filtr udzielona/wycofana (consent_log.html.twig) -->
+      <trans-unit id="b1c94ca2fbc3e78fc30069c8d0f01680">
+        <source>All</source>
+        <target>Todos</target>
+        <note>views/templates/admin/consent_log.html.twig</note>
+      </trans-unit>
+      <!-- Błędy spisu wydań (src/Integration/Manifest.php) i wgrywania konfiguracji (src/Storage/ConfigTransfer.php) -->
+      <trans-unit id="08bdfa7b5fe9f7a4e5eb46ffdbe1500f">
+        <source>The release index is not in the expected format.</source>
+        <target>O índice de versões não está no formato esperado.</target>
+        <note>src/Integration/Manifest.php</note>
+      </trans-unit>
+      <trans-unit id="487a4c566511d6c0d754b065d83df763">
+        <source>The cURL extension is not available on this server.</source>
+        <target>A extensão cURL não está disponível neste servidor.</target>
+        <note>src/Integration/Manifest.php</note>
+      </trans-unit>
+      <trans-unit id="7adfade3cdc433fc1ab3567444c2cee3">
+        <source>Could not reach the release index.</source>
+        <target>Não foi possível ligar ao índice de versões.</target>
+        <note>src/Integration/Manifest.php</note>
+      </trans-unit>
+      <trans-unit id="bcef2921a7312018f3c124e8cc7c994f">
+        <source>The release index answered %code%.</source>
+        <target>O índice de versões respondeu com o código %code%.</target>
+        <note>src/Integration/Manifest.php</note>
+      </trans-unit>
+      <trans-unit id="86dfcda2ec9865f710f7cf91ddf1023f">
+        <source>This file comes from a different version of the module.</source>
+        <target>Este ficheiro provém de outra versão do módulo.</target>
+        <note>src/Storage/ConfigTransfer.php</note>
+      </trans-unit>
+      <trans-unit id="45ae7107b35d396d28674adb75cc1e04">
+        <source>The file is missing the "%section%" section.</source>
+        <target>Falta a secção «%section%» no ficheiro.</target>
+        <note>src/Storage/ConfigTransfer.php</note>
+      </trans-unit>
+      <!-- Błędy aktualizacji modułu z panelu (src/Integration/Updater.php) -->
+      <trans-unit id="524ceae7c45aed452451568ec72f0409">
+        <source>The zip extension is not available on this server.</source>
+        <target>A extensão zip não está disponível neste servidor.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="ee64fa4de1c7ce247bcca5c723e84cb5">
+        <source>The module directory is not writable, so its files cannot be replaced.</source>
+        <target>Não é possível escrever no diretório do módulo, pelo que os seus ficheiros não podem ser substituídos.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="ca8aaf5b135f64488bfe8f1a73265b78">
+        <source>The release has no package attached.</source>
+        <target>A versão não tem nenhum pacote anexado.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="d4c300704d30bccf470e6508c3397ee9">
+        <source>Could not create a temporary directory for the download.</source>
+        <target>Não foi possível criar um diretório temporário para a transferência.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="efdef40446df63015dd310d4c52094b1">
+        <source>The release list gives no checksum for this package, so it cannot be verified.</source>
+        <target>A lista de versões não indica nenhuma soma de verificação para este pacote, pelo que não é possível verificá-lo.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="b081d715f7994c0c1f3d2848eef76240">
+        <source>The downloaded package does not match the checksum published for this release.</source>
+        <target>O pacote transferido não corresponde à soma de verificação publicada para esta versão.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="9e671f66ec55dfc2acb552610a850f6d">
+        <source>The package does not contain this module.</source>
+        <target>O pacote não contém este módulo.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="b7e8ecde19c91d99081827478915dc9a">
+        <source>Could not read the version out of the package.</source>
+        <target>Não foi possível ler a versão a partir do pacote.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="cac64960c666986d2ab1caded7654882">
+        <source>The package holds version %version%, which is older than the release that was announced.</source>
+        <target>O pacote contém a versão %version%, anterior à versão anunciada.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="47f3fe45bb3396696515ecab5afb1b05">
+        <source>Could not back up the current files, so nothing was replaced.</source>
+        <target>Não foi possível criar uma cópia de segurança dos ficheiros atuais, pelo que nada foi substituído.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="42e97ef69113218a0916e1adbcf1d62c">
+        <source>Could not clear the module directory. The previous files are back in place.</source>
+        <target>Não foi possível limpar o diretório do módulo. Os ficheiros anteriores foram repostos.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="ae37fbc3d469f71b2ef290ea95eabb7f">
+        <source>Copying the new files failed. The previous version was restored.</source>
+        <target>A cópia dos novos ficheiros falhou. A versão anterior foi restaurada.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="37e4919148ee2182b34997c1eca58e36">
+        <source>Could not write the download to disk.</source>
+        <target>Não foi possível gravar o ficheiro transferido no disco.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="f2e2c2ee2c2bbefde4f8d252e13a2283">
+        <source>Download failed: %reason%</source>
+        <target>A transferência falhou: %reason%</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="85b511ea9d5d69a4cdd19bff8a598c32">
+        <source>Download failed.</source>
+        <target>A transferência falhou.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="495c4f043524de74f26e6e2c1df5e750">
+        <source>The server answered %code% when asked for the package.</source>
+        <target>O servidor respondeu com o código %code% ao pedido do pacote.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="35811bfd9d44586590086b9c0c4a1987">
+        <source>The downloaded package is empty.</source>
+        <target>O pacote transferido está vazio.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="845e1ca71d4e6c29c17f4bcd4a37c003">
+        <source>The downloaded file is not a valid zip archive.</source>
+        <target>O ficheiro transferido não é um arquivo zip válido.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="01b54b77529e2b0b0f74109f48b24821">
+        <source>The package contains a file path that points outside the module directory.</source>
+        <target>O pacote contém um caminho de ficheiro que aponta para fora do diretório do módulo.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="8d74e0f2176af1c9e7de231b7bdb89e5">
+        <source>Could not create a directory for the unpacked files.</source>
+        <target>Não foi possível criar um diretório para os ficheiros descompactados.</target>
+        <note>src/Integration/Updater.php</note>
+      </trans-unit>
+      <trans-unit id="01608078034b5bd69514811bef373bc0">
+        <source>Unpacking the package failed.</source>
+        <target>A descompactação do pacote falhou.</target>
+        <note>src/Integration/Updater.php</note>
       </trans-unit>
     </body>
   </file>

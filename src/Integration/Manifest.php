@@ -15,6 +15,7 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
+use Context;
 use Quince\Cmp\Storage\Options;
 
 /**
@@ -142,7 +143,7 @@ final class Manifest
         $dane = json_decode($odpowiedz['body'], true);
 
         if (!is_array($dane) || !isset($dane['modules']) || !is_array($dane['modules'])) {
-            return ['modules' => [], 'checked' => null, 'error' => 'The release index is not in the expected format.'];
+            return ['modules' => [], 'checked' => null, 'error' => Context::getContext()->getTranslator()->trans('The release index is not in the expected format.', [], 'Modules.Quincecmp.Admin')];
         }
 
         $wynik = ['modules' => $dane['modules'], 'checked' => date('Y-m-d H:i:s')];
@@ -177,7 +178,7 @@ final class Manifest
     private static function pobierz(string $adres): array
     {
         if (!function_exists('curl_init')) {
-            return ['body' => '', 'error' => 'The cURL extension is not available on this server.'];
+            return ['body' => '', 'error' => Context::getContext()->getTranslator()->trans('The cURL extension is not available on this server.', [], 'Modules.Quincecmp.Admin')];
         }
 
         $uchwyt = curl_init($adres);
@@ -197,7 +198,7 @@ final class Manifest
         curl_close($uchwyt);
 
         if ($tresc === false) {
-            return ['body' => '', 'error' => $blad !== '' ? $blad : 'Could not reach the release index.'];
+            return ['body' => '', 'error' => $blad !== '' ? $blad : Context::getContext()->getTranslator()->trans('Could not reach the release index.', [], 'Modules.Quincecmp.Admin')];
         }
 
         // Spis powstaje przy pierwszym wydaniu. Zanim to nastąpi, jego brak jest
@@ -207,7 +208,7 @@ final class Manifest
         }
 
         if ($kod < 200 || $kod >= 300) {
-            return ['body' => '', 'error' => 'The release index answered ' . $kod . '.'];
+            return ['body' => '', 'error' => Context::getContext()->getTranslator()->trans('The release index answered %code%.', ['%code%' => $kod], 'Modules.Quincecmp.Admin')];
         }
 
         return ['body' => (string) $tresc, 'error' => ''];

@@ -4,6 +4,26 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.4] - 2026-12-14
+
+### Added
+
+- **Latvian and Estonian translations.** The module now ships in Polish and eleven more
+  languages.
+
+### Fixed
+
+- **Admin menu tab names follow the shop languages.** The tab now has a translatable
+  name, and the upgrade re-translates tab names in every installed language.
+- **Screen titles are translated.** The title passed to the panel was plain English text.
+- **Banner default texts in the visitor's language** when the shop has not filled them in;
+  before, they were English in every language.
+- **Default consent types get names in every language.** The upgrade translates only names
+  the shop has not changed.
+- **Update and import messages are translated**, including messages that were built by
+  joining text.
+- **Multilingual fields open on the employee's language.**
+
 ## [0.6.3] - 2026-12-10
 
 ### Added

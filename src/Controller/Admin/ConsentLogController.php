@@ -52,7 +52,7 @@ final class ConsentLogController extends CmpController
             'sources' => $this->register->uzyteZrodla($sklepy),
             'shops' => $this->sklepy($sklepy),
             'engineDetected' => Engine::dostepny(),
-            'layoutTitle' => 'Consent log',
+            'layoutTitle' => $this->trans('Consent log', [], 'Modules.Quincecmp.Admin'),
             'quinceRoute' => 'quince_cmp_log',
         ]);
     }
@@ -108,7 +108,7 @@ final class ConsentLogController extends CmpController
             'timeline' => $this->register->timeline($email, $sklepy),
             'visitorKeys' => $this->register->visitorKeys($email),
             'engineDetected' => Engine::dostepny(),
-            'layoutTitle' => 'Consent profile',
+            'layoutTitle' => $this->trans('Consent profile', [], 'Modules.Quincecmp.Admin'),
             'quinceRoute' => 'quince_cmp_log',
         ]);
     }

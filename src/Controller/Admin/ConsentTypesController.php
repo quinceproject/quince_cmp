@@ -91,7 +91,7 @@ final class ConsentTypesController extends CmpController
             'shopName' => (string) (new Shop($idShop))->name,
             'shopScoped' => Shop::getContextShopID() === null,
             'engineDetected' => Engine::dostepny(),
-            'layoutTitle' => 'Consent types',
+            'layoutTitle' => $this->trans('Consent types', [], 'Modules.Quincecmp.Admin'),
             'quinceRoute' => 'quince_cmp_types',
         ]);
     }
@@ -148,7 +148,7 @@ final class ConsentTypesController extends CmpController
             'nextVersion' => $this->versions->nastepnyNumer($idType),
             'shopName' => (string) (new Shop($idShop))->name,
             'engineDetected' => Engine::dostepny(),
-            'layoutTitle' => 'Consent type',
+            'layoutTitle' => $this->trans('Consent type', [], 'Modules.Quincecmp.Admin'),
             'quinceRoute' => 'quince_cmp_types',
         ]);
     }
@@ -356,7 +356,7 @@ final class ConsentTypesController extends CmpController
             'languages' => $this->languages(),
             'backRoute' => $kindZablokowany === Schema::KIND_COOKIE ? 'quince_cmp_cookies' : 'quince_cmp_types',
             'engineDetected' => Engine::dostepny(),
-            'layoutTitle' => 'New consent type',
+            'layoutTitle' => $this->trans('New consent type', [], 'Modules.Quincecmp.Admin'),
             'quinceRoute' => 'quince_cmp_types',
         ]);
     }
@@ -509,9 +509,14 @@ final class ConsentTypesController extends CmpController
         if ($typ['code'] === 'terms_shop') {
             $out[] = [
                 'where' => 'Checkout: PrestaShop’s own checkbox',
-                'how' => 'Shown through PS_CONDITIONS, pointing at CMS page '
-                    . (int) \Configuration::get('PS_CONDITIONS_CMS_ID', null, null, $idShop)
-                    . '. The module writes the wording of the version in force as the checkbox text.',
+                // Napis z numerem strony tłumaczymy tutaj, z parametrem: szablon
+                // przepuszcza `how` przez |trans, ale sklejony tekst nie trafiłby
+                // w żadną jednostkę tłumaczenia.
+                'how' => $this->trans(
+                    'Shown through PS_CONDITIONS, pointing at CMS page %id%. The module writes the wording of the version in force as the checkbox text.',
+                    ['%id%' => (int) \Configuration::get('PS_CONDITIONS_CMS_ID', null, null, $idShop)],
+                    'Modules.Quincecmp.Admin'
+                ),
                 'native' => true,
             ];
         } elseif ($typ['code'] === 'privacy_policy') {
@@ -543,7 +548,11 @@ final class ConsentTypesController extends CmpController
         if ($poleCore !== false) {
             $out[] = [
                 'where' => 'Registration and customer account',
-                'how' => 'Mirrors ps_customer.' . $poleCore . '. PrestaShop keeps the current state, we record the history.',
+                'how' => $this->trans(
+                    'Mirrors ps_customer.%field%. PrestaShop keeps the current state, we record the history.',
+                    ['%field%' => $poleCore],
+                    'Modules.Quincecmp.Admin'
+                ),
                 'native' => true,
             ];
         }

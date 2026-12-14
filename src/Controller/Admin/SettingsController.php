@@ -61,7 +61,7 @@ final class SettingsController extends CmpController
             'psgdpr' => $this->psgdpr(),
             'shopName' => (string) (new Shop($idShop))->name,
             'shopScoped' => Shop::getContextShopID() === null,
-            'layoutTitle' => 'Settings',
+            'layoutTitle' => $this->trans('Settings', [], 'Modules.Quincecmp.Admin'),
             'quinceRoute' => 'quince_cmp_settings',
         ]);
     }

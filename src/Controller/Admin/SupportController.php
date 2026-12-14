@@ -52,7 +52,7 @@ final class SupportController extends CmpController
             'kofi' => SupportLinks::KOFI,
             'project' => SupportLinks::PROJECT,
             'issues' => SupportLinks::ISSUES,
-            'layoutTitle' => 'Support',
+            'layoutTitle' => $this->trans('Support', [], 'Modules.Quincecmp.Admin'),
             'quinceRoute' => 'quince_cmp_support',
         ]);
     }

@@ -91,20 +91,20 @@ final class BannerData
     private function teksty(int $idShop, int $idLang): array
     {
         $mapa = [
-            'title' => [Options::B1_TITLE, 'We value your privacy'],
-            'body' => [Options::B1_BODY, 'We use cookies to run this shop and, with your consent, for analytics and marketing.'],
-            'accept' => [Options::B1_ACCEPT, 'Accept all'],
-            'reject' => [Options::B1_REJECT, 'Reject all'],
-            'prefs' => [Options::B1_PREFS, 'Preferences'],
-            'prefsTitle' => [Options::B2_TITLE, 'Consent preferences'],
-            'prefsBody' => [Options::B2_BODY, 'Choose which cookies you allow. Necessary cookies keep the shop working and cannot be switched off.'],
-            'save' => [Options::B2_SAVE, 'Save my choices'],
+            'title' => Options::B1_TITLE,
+            'body' => Options::B1_BODY,
+            'accept' => Options::B1_ACCEPT,
+            'reject' => Options::B1_REJECT,
+            'prefs' => Options::B1_PREFS,
+            'prefsTitle' => Options::B2_TITLE,
+            'prefsBody' => Options::B2_BODY,
+            'save' => Options::B2_SAVE,
         ];
 
         $out = [];
 
-        foreach ($mapa as $klucz => [$opcja, $domyslnie]) {
-            $out[$klucz] = Options::lang($opcja, $idLang, $domyslnie, $idShop);
+        foreach ($mapa as $klucz => $opcja) {
+            $out[$klucz] = Options::lang($opcja, $idLang, self::domyslny($opcja, $idLang), $idShop);
         }
 
         $out['policy'] = self::tlumacz('Privacy policy', $idLang);
@@ -133,7 +133,7 @@ final class BannerData
             'mode' => Options::text(Options::FAB_MODE, 'icon_label', $idShop),
             'icon' => Options::text(Options::FAB_ICON, 'cookie', $idShop),
             'svg' => SvgUpload::decode(Options::text(Options::FAB_SVG, '', $idShop)),
-            'label' => Options::lang(Options::FAB_LABEL, $idLang, 'Cookie settings', $idShop),
+            'label' => Options::lang(Options::FAB_LABEL, $idLang, self::domyslny(Options::FAB_LABEL, $idLang), $idShop),
         ];
     }
 
@@ -201,6 +201,32 @@ final class BannerData
         }
 
         return $out;
+    }
+
+    /**
+     * Teksty banera, których sprzedawca nie wpisał: klucz konfiguracji => angielski oryginał.
+     *
+     * Oryginał jest kluczem tłumaczenia w domenie `Modules.Quincecmp.Shop`,
+     * więc odwiedzający dostaje go w swoim języku. Tekst wpisany przez
+     * sprzedawcę dla danego języka ma pierwszeństwo. Z tej samej listy panel
+     * bierze podgląd i podpowiedzi w polach.
+     */
+    public const DOMYSLNE = [
+        Options::B1_TITLE => 'We value your privacy',
+        Options::B1_BODY => 'We use cookies to run this shop and, with your consent, for analytics and marketing.',
+        Options::B1_ACCEPT => 'Accept all',
+        Options::B1_REJECT => 'Reject all',
+        Options::B1_PREFS => 'Preferences',
+        Options::B2_TITLE => 'Consent preferences',
+        Options::B2_BODY => 'Choose which cookies you allow. Necessary cookies keep the shop working and cannot be switched off.',
+        Options::B2_SAVE => 'Save my choices',
+        Options::FAB_LABEL => 'Cookie settings',
+    ];
+
+    /** Tekst domyślny pola banera w danym języku. */
+    public static function domyslny(string $opcja, int $idLang): string
+    {
+        return isset(self::DOMYSLNE[$opcja]) ? self::tlumacz(self::DOMYSLNE[$opcja], $idLang) : '';
     }
 
     /** Tekst stały banera w języku odwiedzającego (domena `Modules.Quincecmp.Shop`). */

@@ -15,6 +15,7 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
+use Context;
 use ZipArchive;
 
 /**
@@ -58,15 +59,15 @@ final class Updater
         $lista = [];
 
         if (!class_exists(ZipArchive::class)) {
-            $lista[] = 'The zip extension is not available on this server.';
+            $lista[] = Context::getContext()->getTranslator()->trans('The zip extension is not available on this server.', [], 'Modules.Quincecmp.Admin');
         }
 
         if (!function_exists('curl_init')) {
-            $lista[] = 'The cURL extension is not available on this server.';
+            $lista[] = Context::getContext()->getTranslator()->trans('The cURL extension is not available on this server.', [], 'Modules.Quincecmp.Admin');
         }
 
         if (!is_writable(_PS_MODULE_DIR_ . self::MODUL)) {
-            $lista[] = 'The module directory is not writable, so its files cannot be replaced.';
+            $lista[] = Context::getContext()->getTranslator()->trans('The module directory is not writable, so its files cannot be replaced.', [], 'Modules.Quincecmp.Admin');
         }
 
         return $lista;
@@ -84,13 +85,13 @@ final class Updater
         }
 
         if ($adresZip === '') {
-            return $this->blad('The release has no package attached.');
+            return $this->blad(Context::getContext()->getTranslator()->trans('The release has no package attached.', [], 'Modules.Quincecmp.Admin'));
         }
 
         $roboczy = $this->katalogRoboczy();
 
         if ($roboczy === '') {
-            return $this->blad('Could not create a temporary directory for the download.');
+            return $this->blad(Context::getContext()->getTranslator()->trans('Could not create a temporary directory for the download.', [], 'Modules.Quincecmp.Admin'));
         }
 
         try {
@@ -117,13 +118,13 @@ final class Updater
         // w tranzycie dają wykonanie dowolnego kodu. Wydanie bez sumy w spisie
         // odrzucamy: nie ma czym sprawdzić, co przyszło.
         if (preg_match('/^[a-f0-9]{64}$/', $skrot) !== 1) {
-            return $this->blad('The release list gives no checksum for this package, so it cannot be verified.');
+            return $this->blad(Context::getContext()->getTranslator()->trans('The release list gives no checksum for this package, so it cannot be verified.', [], 'Modules.Quincecmp.Admin'));
         }
 
         $policzony = hash_file('sha256', $paczka);
 
         if (!hash_equals($skrot, (string) $policzony)) {
-            return $this->blad('The downloaded package does not match the checksum published for this release.');
+            return $this->blad(Context::getContext()->getTranslator()->trans('The downloaded package does not match the checksum published for this release.', [], 'Modules.Quincecmp.Admin'));
         }
 
         $rozpakowane = $roboczy . '/new';
@@ -136,17 +137,17 @@ final class Updater
         $zrodlo = $this->korzenModulu($rozpakowane);
 
         if ($zrodlo === '') {
-            return $this->blad('The package does not contain this module.');
+            return $this->blad(Context::getContext()->getTranslator()->trans('The package does not contain this module.', [], 'Modules.Quincecmp.Admin'));
         }
 
         $wersja = $this->wersjaWKatalogu($zrodlo);
 
         if ($wersja === '') {
-            return $this->blad('Could not read the version out of the package.');
+            return $this->blad(Context::getContext()->getTranslator()->trans('Could not read the version out of the package.', [], 'Modules.Quincecmp.Admin'));
         }
 
         if ($oczekiwana !== '' && version_compare($wersja, $oczekiwana, '<')) {
-            return $this->blad('The package holds version ' . $wersja . ', which is older than the release that was announced.');
+            return $this->blad(Context::getContext()->getTranslator()->trans('The package holds version %version%, which is older than the release that was announced.', ['%version%' => $wersja], 'Modules.Quincecmp.Admin'));
         }
 
         return $this->podmien($zrodlo, $roboczy . '/backup', $wersja);
@@ -162,19 +163,19 @@ final class Updater
         $zywy = _PS_MODULE_DIR_ . self::MODUL;
 
         if (!$this->kopiuj($zywy, $kopia)) {
-            return $this->blad('Could not back up the current files, so nothing was replaced.');
+            return $this->blad(Context::getContext()->getTranslator()->trans('Could not back up the current files, so nothing was replaced.', [], 'Modules.Quincecmp.Admin'));
         }
 
         if (!$this->usun($zywy) || !mkdir($zywy, 0755, true)) {
             $this->przywroc($kopia, $zywy);
 
-            return $this->blad('Could not clear the module directory. The previous files are back in place.');
+            return $this->blad(Context::getContext()->getTranslator()->trans('Could not clear the module directory. The previous files are back in place.', [], 'Modules.Quincecmp.Admin'));
         }
 
         if (!$this->kopiuj($zrodlo, $zywy)) {
             $this->przywroc($kopia, $zywy);
 
-            return $this->blad('Copying the new files failed. The previous version was restored.');
+            return $this->blad(Context::getContext()->getTranslator()->trans('Copying the new files failed. The previous version was restored.', [], 'Modules.Quincecmp.Admin'));
         }
 
         return ['ok' => true, 'error' => '', 'version' => $wersja];
@@ -198,7 +199,7 @@ final class Updater
         $plik = fopen($doPliku, 'wb');
 
         if ($plik === false) {
-            return 'Could not write the download to disk.';
+            return Context::getContext()->getTranslator()->trans('Could not write the download to disk.', [], 'Modules.Quincecmp.Admin');
         }
 
         curl_setopt_array($uchwyt, [
@@ -219,14 +220,16 @@ final class Updater
         fclose($plik);
 
         if ($udane === false) {
-            return $komunikat !== '' ? 'Download failed: ' . $komunikat : 'Download failed.';
+            return $komunikat !== ''
+                ? Context::getContext()->getTranslator()->trans('Download failed: %reason%', ['%reason%' => $komunikat], 'Modules.Quincecmp.Admin')
+                : Context::getContext()->getTranslator()->trans('Download failed.', [], 'Modules.Quincecmp.Admin');
         }
 
         if ($kod < 200 || $kod >= 300) {
-            return 'The server answered ' . $kod . ' when asked for the package.';
+            return Context::getContext()->getTranslator()->trans('The server answered %code% when asked for the package.', ['%code%' => $kod], 'Modules.Quincecmp.Admin');
         }
 
-        return filesize($doPliku) > 0 ? '' : 'The downloaded package is empty.';
+        return filesize($doPliku) > 0 ? '' : Context::getContext()->getTranslator()->trans('The downloaded package is empty.', [], 'Modules.Quincecmp.Admin');
     }
 
     /**
@@ -242,7 +245,7 @@ final class Updater
         $zip = new ZipArchive();
 
         if ($zip->open($paczka) !== true) {
-            return 'The downloaded file is not a valid zip archive.';
+            return Context::getContext()->getTranslator()->trans('The downloaded file is not a valid zip archive.', [], 'Modules.Quincecmp.Admin');
         }
 
         for ($i = 0; $i < $zip->numFiles; ++$i) {
@@ -251,20 +254,20 @@ final class Updater
             if ($nazwa === '' || str_starts_with($nazwa, '/') || str_contains($nazwa, '..') || preg_match('#^[a-z]:#i', $nazwa) === 1) {
                 $zip->close();
 
-                return 'The package contains a file path that points outside the module directory.';
+                return Context::getContext()->getTranslator()->trans('The package contains a file path that points outside the module directory.', [], 'Modules.Quincecmp.Admin');
             }
         }
 
         if (!mkdir($dokad, 0755, true)) {
             $zip->close();
 
-            return 'Could not create a directory for the unpacked files.';
+            return Context::getContext()->getTranslator()->trans('Could not create a directory for the unpacked files.', [], 'Modules.Quincecmp.Admin');
         }
 
         $ok = $zip->extractTo($dokad);
         $zip->close();
 
-        return $ok ? '' : 'Unpacking the package failed.';
+        return $ok ? '' : Context::getContext()->getTranslator()->trans('Unpacking the package failed.', [], 'Modules.Quincecmp.Admin');
     }
 
     /**

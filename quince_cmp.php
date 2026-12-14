@@ -98,7 +98,7 @@ class Quince_Cmp extends Module
     {
         $this->name = 'quince_cmp';
         $this->tab = 'administration';
-        $this->version = '0.6.3';
+        $this->version = '0.6.4';
         $this->author = 'Quince Project';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.2.0', 'max' => '9.99.99'];
@@ -795,6 +795,17 @@ class Quince_Cmp extends Module
      * Kontener nie wymaga własnego kontrolera; każdy ekran podrzędny ma klasę
      * w `controllers/admin/`.
      */
+    /**
+     * Nazwa zakładki w danym języku z tłumaczeń modułu. Pusty wynik (brak
+     * tłumacza) daje angielską nazwę, żeby zakładka nigdy nie była bez nazwy.
+     */
+    private static function nazwaZakladki(string $nazwa, string $locale): string
+    {
+        $przetlumaczona = Context::getContext()->getTranslator()->trans($nazwa, [], 'Modules.Quincecmp.Admin', $locale !== '' ? $locale : null);
+
+        return $przetlumaczona !== '' ? $przetlumaczona : $nazwa;
+    }
+
     private function installTabs(): bool
     {
         $idRodzica = $this->idKontenera();
@@ -820,9 +831,13 @@ class Quince_Cmp extends Module
             $tab->class_name = $opis['class_name'];
             $tab->module = $this->name;
             $tab->id_parent = $idRodzica;
+            // Źródło tłumaczenia przy zakładce: z niego rdzeń tłumaczy nazwę, gdy
+            // sklep doinstaluje kolejny język (TabTranslator).
+            $tab->wording = $opis['name'];
+            $tab->wording_domain = 'Modules.Quincecmp.Admin';
 
             foreach ($jezyki as $jezyk) {
-                $tab->name[(int) $jezyk['id_lang']] = $opis['name'];
+                $tab->name[(int) $jezyk['id_lang']] = self::nazwaZakladki($opis['name'], (string) ($jezyk['locale'] ?? ''));
             }
 
             if (!($istniejaca ? $tab->save() : $tab->add())) {
@@ -858,8 +873,11 @@ class Quince_Cmp extends Module
             $kontener->icon = 'privacy_tip';
         }
 
+        $kontener->wording = 'Consents and cookies';
+        $kontener->wording_domain = 'Modules.Quincecmp.Admin';
+
         foreach (Language::getLanguages(false) as $jezyk) {
-            $kontener->name[(int) $jezyk['id_lang']] = 'Consents and cookies';
+            $kontener->name[(int) $jezyk['id_lang']] = self::nazwaZakladki('Consents and cookies', (string) ($jezyk['locale'] ?? ''));
         }
 
         return $kontener->add() ? (int) $kontener->id : 0;

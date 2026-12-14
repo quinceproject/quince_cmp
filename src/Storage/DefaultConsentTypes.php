@@ -17,6 +17,8 @@ if (!defined('_PS_VERSION_')) {
 
 use Db;
 use Language;
+use PrestaShop\PrestaShop\Adapter\SymfonyContainer;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Zestaw rodzajów zgód zakładany przy instalacji modułu.
@@ -34,6 +36,9 @@ use Language;
  */
 final class DefaultConsentTypes
 {
+    /** Tłumacz nazw, przygotowany raz na obiekt (patrz `tlumacz()`). */
+    private ?object $tlumacz = null;
+
     /**
      * @var array<int,array{code:string,kind:string,required:bool,name:string,signals?:array<int,string>,core_field?:string}>
      */
@@ -96,12 +101,13 @@ final class DefaultConsentTypes
             $idTypu = (int) Db::getInstance()->Insert_ID();
             ++$pozycja;
 
-            // Nazwa robocza dla panelu, jednakowa we wszystkich językach.
+            // Nazwa w języku każdego wiersza, z tłumaczeń sklepu modułu.
+            // Bez tłumaczenia zostaje angielski oryginał.
             foreach ($jezyki as $jezyk) {
                 Db::getInstance()->insert(Schema::TABLE_TYPE_LANG, [
                     'id_cmp_type' => $idTypu,
                     'id_lang' => (int) $jezyk['id_lang'],
-                    'name' => pSQL($opis['name']),
+                    'name' => pSQL($this->nazwa($opis['name'], (string) ($jezyk['locale'] ?? ''))),
                 ]);
             }
         }
@@ -160,6 +166,62 @@ final class DefaultConsentTypes
         }
 
         return $out;
+    }
+
+    /**
+     * Nazwa domyślnej zgody w danym języku (domena `Modules.Quincecmp.Shop`,
+     * bo nazwa trafia do banera i formularzy sklepu). Lista angielskich nazw
+     * jest powtórzona w `upgrade/upgrade-0.6.4.php`: zmiana tutaj wymaga
+     * zmiany tam.
+     */
+    private function nazwa(string $angielska, string $locale): string
+    {
+        if ($locale === '') {
+            return $angielska;
+        }
+
+        try {
+            $tlumaczenie = (string) $this->tlumacz()->trans($angielska, [], 'Modules.Quincecmp.Shop', $locale);
+        } catch (\Throwable $e) {
+            return $angielska;
+        }
+
+        return trim($tlumaczenie) !== '' ? $tlumaczenie : $angielska;
+    }
+
+    /**
+     * Tłumacz z katalogami wszystkich języków wczytanymi od nowa.
+     *
+     * Katalog w pamięci podręcznej może pochodzić sprzed wgrania plików modułu;
+     * wtedy instalacja zapisałaby angielskie nazwy. Dlatego, jak w
+     * `upgrade/upgrade-0.6.4.php`, katalogi są przeładowane przed pierwszym
+     * tłumaczeniem. Bez kontenera zostaje tłumacz kontekstu.
+     */
+    private function tlumacz(): object
+    {
+        if ($this->tlumacz !== null) {
+            return $this->tlumacz;
+        }
+
+        $container = SymfonyContainer::getInstance();
+
+        if ($container === null) {
+            return $this->tlumacz = \Context::getContext()->getTranslator();
+        }
+
+        $translator = $container->get(TranslatorInterface::class);
+        $loader = $container->get('prestashop.translation.translator_language_loader');
+        $loader->setIsAdminContext(true);
+
+        foreach (Language::getLanguages(false) as $jezyk) {
+            try {
+                $loader->loadLanguage($translator, (string) $jezyk['locale'], true, null);
+            } catch (\Throwable $e) {
+                // Nieudane przeładowanie jednego języka: nazwy w nim zostaną po angielsku.
+            }
+        }
+
+        return $this->tlumacz = $translator;
     }
 
     /**

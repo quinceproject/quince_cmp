@@ -63,7 +63,7 @@ final class CookiesController extends CmpController
             'scanPending' => (new Scanner())->pending($idShop),
             'scanLast' => (new Scanner())->lastSeen($idShop),
             'engineDetected' => Engine::dostepny(),
-            'layoutTitle' => 'Cookies',
+            'layoutTitle' => $this->trans('Cookies', [], 'Modules.Quincecmp.Admin'),
             'quinceRoute' => 'quince_cmp_cookies',
         ]);
     }
@@ -98,7 +98,7 @@ final class CookiesController extends CmpController
             'units' => Schema::LIFETIME_UNITS,
             'languages' => $this->languages(),
             'engineDetected' => Engine::dostepny(),
-            'layoutTitle' => 'Cookie',
+            'layoutTitle' => $this->trans('Cookie', [], 'Modules.Quincecmp.Admin'),
             'quinceRoute' => 'quince_cmp_cookies',
         ]);
     }

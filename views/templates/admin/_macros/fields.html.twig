@@ -34,6 +34,9 @@
   i Alpine startuje z pustym zakresem: pole tekstowe znika, bo `lang` nie pasuje
   do żadnego języka. Ucieczka HTML zostawia to, co ma zostać: przeglądarka
   rozkoduje &quot; z powrotem na cudzysłów przy odczycie atrybutu.
+
+  Podpowiedź (`placeholder`) bywa napisem wspólnym dla wszystkich języków albo
+  mapą id_lang => napis, gdy domyślny tekst ma własne tłumaczenie w każdym języku.
 #}
 {% macro multilang(name, label, languages, values, placeholder = '', hint = '', prefix = '', readonly = false) %}
 
@@ -48,9 +51,10 @@
     <div class="qc-field qc-multilang"
          x-data="{
              open: false,
-             {# Domyślny język sklepu, nie pierwszy z listy: w polu otwartym na
-                obcym języku sprzedawca pisze swój tekst w cudzej rubryce. #}
-             lang: {{ (languages|filter(l => l.default ?? false)|first).id_lang|default(languages|first.id_lang) }},
+             {# Język zalogowanego pracownika, potem język sklepu, nie pierwszy
+                z listy: w polu otwartym na obcym języku sprzedawca pisze swój
+                tekst w cudzej rubryce. #}
+             lang: {{ (languages|filter(l => l.employee ?? false)|first).id_lang|default((languages|filter(l => l.default ?? false)|first).id_lang|default(languages|first.id_lang)) }},
              values: { {% for language in languages %}'{{ language.id_lang }}': {{ (values[language.id_lang]|default(''))|json_encode }}{{ loop.last ? '' : ',' }}{% endfor %} },
              filled(id) { return String(this.values[id] || '').trim() !== ''; }
          }"
@@ -68,7 +72,7 @@
                        x-show="lang === {{ language.id_lang }}"
                        x-model="values['{{ language.id_lang }}']"
                        value="{{ values[language.id_lang]|default('') }}"
-                       placeholder="{{ placeholder }}">
+                       placeholder="{{ placeholder is iterable ? placeholder[language.id_lang]|default('') : placeholder }}">
             {% endfor %}
 
             <button type="button" class="qc-lang-toggle" @click="open = !open"
@@ -250,9 +254,10 @@
     <div class="qc-field qc-multilang"
          x-data="{
              open: false,
-             {# Domyślny język sklepu, nie pierwszy z listy: w polu otwartym na
-                obcym języku sprzedawca pisze swój tekst w cudzej rubryce. #}
-             lang: {{ (languages|filter(l => l.default ?? false)|first).id_lang|default(languages|first.id_lang) }},
+             {# Język zalogowanego pracownika, potem język sklepu, nie pierwszy
+                z listy: w polu otwartym na obcym języku sprzedawca pisze swój
+                tekst w cudzej rubryce. #}
+             lang: {{ (languages|filter(l => l.employee ?? false)|first).id_lang|default((languages|filter(l => l.default ?? false)|first).id_lang|default(languages|first.id_lang)) }},
              values: { {% for language in languages %}'{{ language.id_lang }}': {{ (values[language.id_lang]|default(''))|json_encode }}{{ loop.last ? '' : ',' }}{% endfor %} },
              filled(id) { return String(this.values[id] || '').trim() !== ''; }
          }"
@@ -266,7 +271,7 @@
                           class="qc-field-base qc-focusable" rows="{{ rows }}"
                           x-show="lang === {{ language.id_lang }}"
                           x-model="values['{{ language.id_lang }}']"
-                          placeholder="{{ placeholder }}">{{ values[language.id_lang]|default('') }}</textarea>
+                          placeholder="{{ placeholder is iterable ? placeholder[language.id_lang]|default('') : placeholder }}">{{ values[language.id_lang]|default('') }}</textarea>
             {% endfor %}
 
             <button type="button" class="qc-lang-toggle" @click="open = !open"

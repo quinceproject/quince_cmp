@@ -15,6 +15,7 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
+use Context;
 use Db;
 
 /**
@@ -74,12 +75,12 @@ final class ConfigTransfer
     public function preview(array $dane, int $idShop): array
     {
         if ((int) ($dane['format'] ?? 0) !== self::FORMAT) {
-            return ['valid' => false, 'error' => 'This file comes from a different version of the module.', 'summary' => []];
+            return ['valid' => false, 'error' => Context::getContext()->getTranslator()->trans('This file comes from a different version of the module.', [], 'Modules.Quincecmp.Admin'), 'summary' => []];
         }
 
         foreach (['types', 'cookies', 'scripts', 'options'] as $klucz) {
             if (!isset($dane[$klucz]) || !is_array($dane[$klucz])) {
-                return ['valid' => false, 'error' => 'The file is missing the "' . $klucz . '" section.', 'summary' => []];
+                return ['valid' => false, 'error' => Context::getContext()->getTranslator()->trans('The file is missing the "%section%" section.', ['%section%' => $klucz], 'Modules.Quincecmp.Admin'), 'summary' => []];
             }
         }
 

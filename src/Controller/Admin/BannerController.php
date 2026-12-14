@@ -16,6 +16,7 @@ if (!defined('_PS_VERSION_')) {
 }
 
 use PrestaShopBundle\Security\Attribute\AdminSecurity;
+use Quince\Cmp\Front\BannerData;
 use Quince\Cmp\Integration\Engine;
 use Quince\Cmp\Storage\Cookies;
 use Quince\Cmp\Storage\Options;
@@ -41,19 +42,6 @@ final class BannerController extends CmpController
         'fab_label' => Options::FAB_LABEL,
     ];
 
-    /** Wartości domyślne, gdy sprzedawca niczego nie wpisał. */
-    private const DOMYSLNE = [
-        'b1_title' => 'We value your privacy',
-        'b1_body' => 'We use cookies to run this shop and, with your consent, for analytics and marketing.',
-        'b1_accept' => 'Accept all',
-        'b1_reject' => 'Reject all',
-        'b1_prefs' => 'Preferences',
-        'b2_title' => 'Consent preferences',
-        'b2_body' => 'Choose which cookies you allow. Necessary cookies keep the shop working and cannot be switched off.',
-        'b2_save' => 'Save my choices',
-        'fab_label' => 'Cookie settings',
-    ];
-
     public function __construct(private readonly Cookies $cookies)
     {
     }
@@ -65,21 +53,26 @@ final class BannerController extends CmpController
         $idLang = (int) \Context::getContext()->language->id;
 
         $wartosci = [];
+        $domyslne = [];
         $podglad = [];
 
+        // Domyślne teksty z tłumaczeń sklepu (`BannerData::DOMYSLNE`), w każdym
+        // języku osobno: podpowiedź w polu pokazuje to, co zobaczy odwiedzający
+        // w tym języku, gdy pole zostanie puste.
         foreach (self::POLA_JEZYKOWE as $pole => $klucz) {
             foreach ($this->languages() as $jezyk) {
                 $wartosci[$pole][$jezyk['id_lang']] = Options::lang($klucz, $jezyk['id_lang'], '', $idShop);
+                $domyslne[$pole][$jezyk['id_lang']] = BannerData::domyslny($klucz, (int) $jezyk['id_lang']);
             }
 
-            $podglad[$pole] = Options::lang($klucz, $idLang, self::DOMYSLNE[$pole], $idShop);
+            $podglad[$pole] = Options::lang($klucz, $idLang, BannerData::domyslny($klucz, $idLang), $idShop);
         }
 
         return $this->renderPanel('@Modules/quince_cmp/views/templates/admin/banner.html.twig', [
             'languages' => $this->languages(),
             'values' => $wartosci,
             'preview' => $podglad,
-            'defaults' => self::DOMYSLNE,
+            'defaults' => $domyslne,
             'bannerOn' => Options::bool(Options::BANNER_ON, false, $idShop),
             'placement' => Options::text(Options::B_PLACEMENT, 'bar', $idShop),
             'placements' => Options::PLACEMENTS,
@@ -104,7 +97,7 @@ final class BannerController extends CmpController
             'layer' => (string) $request->query->get('layer', 'one'),
             'device' => (string) $request->query->get('device', 'desktop'),
             'engineDetected' => Engine::dostepny(),
-            'layoutTitle' => 'Banner & preferences',
+            'layoutTitle' => $this->trans('Banner & preferences', [], 'Modules.Quincecmp.Admin'),
             'quinceRoute' => 'quince_cmp_banner',
         ]);
     }

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="ModulesQuincecmpShop" source-language="en-US" target-language="lv-LV" datatype="plaintext">
+    <body>
+      <trans-unit id="49ee3087348e8d44e1feda1917443987">
+        <source>Name</source>
+        <target>Nosaukums</target>
+        <note>src/Front/CookieList.php</note>
+      </trans-unit>
+      <trans-unit id="27703c8f150ac4bb0a3a83a7857353af">
+        <source>Provider</source>
+        <target>Nodrošinātājs</target>
+        <note>src/Front/CookieList.php</note>
+      </trans-unit>
+      <trans-unit id="1a10be3692cec335c74387f33221a6fa">
+        <source>Lifetime</source>
+        <target>Derīguma termiņš</target>
+        <note>src/Front/CookieList.php</note>
+      </trans-unit>
+      <trans-unit id="261addf78c7b2c961032b3dd08ba0b1f">
+        <source>Purpose</source>
+        <target>Nolūks</target>
+        <note>src/Front/CookieList.php</note>
+      </trans-unit>
+      <trans-unit id="de31291360fc7b4f832afcc772a889bd">
+        <source>Always active</source>
+        <target>Vienmēr aktīvas</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="d3d2e617335f08df83599665eef8a418">
+        <source>Close</source>
+        <target>Aizvērt</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="56c34c6410dd45c5cec44149ad0ce037">
+        <source>Privacy policy</source>
+        <target>Privātuma politika</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="438960bba156cdeb3696bb26b39ba3ca">
+        <source>%count% day|%count% days</source>
+        <target>%count% dienu|%count% diena|%count% dienas</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="64bcc89c6e48e7dc5056804a835a9526">
+        <source>%count% hour|%count% hours</source>
+        <target>%count% stundu|%count% stunda|%count% stundas</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="abc357295aa3a32cf573f251a043a9a6">
+        <source>%count% minute|%count% minutes</source>
+        <target>%count% minūšu|%count% minūte|%count% minūtes</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="11f9143c1e04db978d6b84a636b6e01c">
+        <source>%count% month|%count% months</source>
+        <target>%count% mēnešu|%count% mēnesis|%count% mēneši</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="af0204f5922cf77cebb4a3d07fee4f38">
+        <source>%count% year|%count% years</source>
+        <target>%count% gadu|%count% gads|%count% gadi</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="21d6f40cfb511982e4424e0e250a9557">
+        <source>session</source>
+        <target>sesija</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="6adcae4fcf249a8f6fcbaeffcde912dc">
+        <source>until deleted</source>
+        <target>līdz dzēšanai</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="b5a7adde1af5c87d7fd797b6245c2a39">
+        <source>Description</source>
+        <target>Apraksts</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="e7a2ea24717adf145926ec27d345ea54">
+        <source>We value your privacy</source>
+        <target>Mēs cienām Jūsu privātumu</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="389907735dcb486d3234d1b542d5bfd2">
+        <source>We use cookies to run this shop and, with your consent, for analytics and marketing.</source>
+        <target>Mēs izmantojam sīkdatnes šī veikala darbībai un ar Jūsu piekrišanu arī analītikai un mārketingam.</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="3d0238bf1643e39636b1f5040af3bf6f">
+        <source>Accept all</source>
+        <target>Pieņemt visas</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="a50239593db1c9df6d42238d7c9cc1b1">
+        <source>Reject all</source>
+        <target>Noraidīt visas</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="d0834fcec6337785ee749c8f5464f6f6">
+        <source>Preferences</source>
+        <target>Preferences</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="9c143cc40b9852f9c3c39cb33731246a">
+        <source>Consent preferences</source>
+        <target>Piekrišanas preferences</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="63cd5c0fd91ff62e9604a5781d4db1b7">
+        <source>Choose which cookies you allow. Necessary cookies keep the shop working and cannot be switched off.</source>
+        <target>Izvēlieties, kuras sīkdatnes atļaujat. Nepieciešamās sīkdatnes nodrošina veikala darbību, un tās nevar izslēgt.</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="c54778bc1be1e8cfd6135b95366d3bfe">
+        <source>Save my choices</source>
+        <target>Saglabāt manu izvēli</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="8d07586c97cd3f295490da42ed8a3847">
+        <source>Cookie settings</source>
+        <target>Sīkdatņu iestatījumi</target>
+        <note>src/Front/BannerData.php</note>
+      </trans-unit>
+      <trans-unit id="84c865feb1f68b64036f60612ec0927d">
+        <source>Necessary cookies</source>
+        <target>Nepieciešamās sīkdatnes</target>
+        <note>src/Storage/DefaultConsentTypes.php</note>
+      </trans-unit>
+      <trans-unit id="006028eba2fe64067a324593a1818fe2">
+        <source>Analytics cookies</source>
+        <target>Analītiskās sīkdatnes</target>
+        <note>src/Storage/DefaultConsentTypes.php</note>
+      </trans-unit>
+      <trans-unit id="d4d0f2f765cea65a7c543987fb5ccc8c">
+        <source>Marketing cookies</source>
+        <target>Mārketinga sīkdatnes</target>
+        <note>src/Storage/DefaultConsentTypes.php</note>
+      </trans-unit>
+      <trans-unit id="d30ccc13382077a0fc80cb184f1cc128">
+        <source>Preference cookies</source>
+        <target>Preferenču sīkdatnes</target>
+        <note>src/Storage/DefaultConsentTypes.php</note>
+      </trans-unit>
+      <trans-unit id="7bf7f18afabb5122fa68fbab617e509b">
+        <source>Newsletter subscription</source>
+        <target>Jaunumu abonēšana</target>
+        <note>src/Storage/DefaultConsentTypes.php</note>
+      </trans-unit>
+      <trans-unit id="c29267672b19558afba4cd9f6b2fb671">
+        <source>Marketing messages by e-mail</source>
+        <target>Mārketinga ziņas e-pastā</target>
+        <note>src/Storage/DefaultConsentTypes.php</note>
+      </trans-unit>
+      <trans-unit id="88310fb68174f5e7a2c39bbdf7eec402">
+        <source>Marketing messages by SMS</source>
+        <target>Mārketinga ziņas SMS</target>
+        <note>src/Storage/DefaultConsentTypes.php</note>
+      </trans-unit>
+      <trans-unit id="829f96defc7c51f96edf84b190ab864a">
+        <source>Terms and conditions</source>
+        <target>Noteikumi un nosacījumi</target>
+        <note>src/Storage/DefaultConsentTypes.php</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -61,7 +61,7 @@ final class ScriptsController extends CmpController
             'shopName' => (string) (new Shop($idShop))->name,
             'shopScoped' => Shop::getContextShopID() === null,
             'engineDetected' => Engine::dostepny(),
-            'layoutTitle' => 'Scripts & blocking',
+            'layoutTitle' => $this->trans('Scripts & blocking', [], 'Modules.Quincecmp.Admin'),
             'quinceRoute' => 'quince_cmp_scripts',
         ]);
     }
@@ -83,7 +83,7 @@ final class ScriptsController extends CmpController
             'techniques' => Scripts::techniques(),
             'categories' => $this->cookies->categories($idShop, $idLang),
             'engineDetected' => Engine::dostepny(),
-            'layoutTitle' => 'Service',
+            'layoutTitle' => $this->trans('Service', [], 'Modules.Quincecmp.Admin'),
             'quinceRoute' => 'quince_cmp_scripts',
         ]);
     }
@@ -215,7 +215,7 @@ final class ScriptsController extends CmpController
             'preview' => $podglad,
             'languages' => $this->languages(),
             'engineDetected' => Engine::dostepny(),
-            'layoutTitle' => 'Blocked-content placeholder',
+            'layoutTitle' => $this->trans('Blocked-content placeholder', [], 'Modules.Quincecmp.Admin'),
             'quinceRoute' => 'quince_cmp_scripts',
         ]);
     }

@@ -37,7 +37,7 @@ final class OverviewController extends CmpController
             'decisions' => $this->deployment->decisions(),
             'lastSync' => $this->deployment->lastSync(),
             'engineDetected' => Engine::dostepny(),
-            'layoutTitle' => 'Overview',
+            'layoutTitle' => $this->trans('Overview', [], 'Modules.Quincecmp.Admin'),
             'quinceRoute' => 'quince_cmp_overview',
         ]);
     }

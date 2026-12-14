@@ -41,7 +41,7 @@ final class ApiController extends CmpController
     public function indexAction(Request $request): Response
     {
         return $this->renderPanel('@Modules/quince_cmp/views/templates/admin/api.html.twig', [
-            'layoutTitle' => 'API',
+            'layoutTitle' => $this->trans('API', [], 'Modules.Quincecmp.Admin'),
             'active' => 'quince_cmp_api',
             'readiness' => ApiSurface::readiness(),
             'operations' => ApiSurface::operations(),

@@ -57,11 +57,13 @@ abstract class CmpController extends PrestaShopAdminController
     /**
      * Języki sklepu do pól wielojęzycznych.
      *
-     * @return array<int,array{id_lang:int,name:string,iso_code:string,default:bool}>
+     * @return array<int,array{id_lang:int,name:string,iso_code:string,default:bool,employee:bool}>
      */
     protected function languages(): array
     {
         $domyslny = (int) \Configuration::get('PS_LANG_DEFAULT');
+        $pracownik = \Context::getContext()->employee;
+        $jezykPracownika = $pracownik ? (int) $pracownik->id_lang : 0;
         $out = [];
 
         foreach (\Language::getLanguages(true) as $jezyk) {
@@ -69,9 +71,13 @@ abstract class CmpController extends PrestaShopAdminController
                 'id_lang' => (int) $jezyk['id_lang'],
                 'name' => (string) $jezyk['name'],
                 'iso_code' => (string) $jezyk['iso_code'],
-                // Pola wielojęzyczne otwierają się na języku sklepu, nie na
-                // pierwszym z listy.
+                // Język sklepu: zapasowy wybór zakładki i podstawa reguł
+                // „wymagane w języku domyślnym".
                 'default' => (int) $jezyk['id_lang'] === $domyslny,
+                // Pola wielojęzyczne otwierają się na języku zalogowanego
+                // pracownika, nie na pierwszym z listy. Gdy jego języka nie ma
+                // na liście, wybór spada na `default`.
+                'employee' => (int) $jezyk['id_lang'] === $jezykPracownika,
             ];
         }
 

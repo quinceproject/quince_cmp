@@ -84,7 +84,7 @@ final class SyncController extends CmpController
             ],
             'shopName' => (string) (new Shop($idShop))->name,
             'shopScoped' => Shop::getContextShopID() === null,
-            'layoutTitle' => 'Sync',
+            'layoutTitle' => $this->trans('Sync', [], 'Modules.Quincecmp.Admin'),
             'quinceRoute' => 'quince_cmp_sync',
         ]);
     }
